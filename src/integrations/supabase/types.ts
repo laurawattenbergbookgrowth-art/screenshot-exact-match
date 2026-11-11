@@ -540,6 +540,7 @@ export type Database = {
           slug: string
           sort_order: number
           updated_at: string
+          verification_notes: string | null
           verification_status: Database["public"]["Enums"]["verification_status"]
         }
         Insert: {
@@ -563,6 +564,7 @@ export type Database = {
           slug: string
           sort_order?: number
           updated_at?: string
+          verification_notes?: string | null
           verification_status?: Database["public"]["Enums"]["verification_status"]
         }
         Update: {
@@ -586,6 +588,7 @@ export type Database = {
           slug?: string
           sort_order?: number
           updated_at?: string
+          verification_notes?: string | null
           verification_status?: Database["public"]["Enums"]["verification_status"]
         }
         Relationships: []
