@@ -32,8 +32,12 @@ import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
+import { Route as AuthenticatedPortalBillingRouteImport } from './routes/_authenticated/portal.billing'
 import { Route as AuthenticatedPortalBooksRouteImport } from './routes/_authenticated/portal.books'
 import { Route as AuthenticatedPortalDocumentsRouteImport } from './routes/_authenticated/portal.documents'
+import { Route as AuthenticatedPortalMessagesRouteImport } from './routes/_authenticated/portal.messages'
+import { Route as AuthenticatedPortalNotificationsRouteImport } from './routes/_authenticated/portal.notifications'
+import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authenticated/portal.profile'
 import { Route as AuthenticatedPortalRequestsRouteImport } from './routes/_authenticated/portal.requests'
 import { Route as ResourcesCategoryIndexRouteImport } from './routes/resources.$category.index'
 import { Route as ResourcesCategorySlugRouteImport } from './routes/resources.$category.$slug'
@@ -155,6 +159,12 @@ const AuthenticatedPortalIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
+const AuthenticatedPortalBillingRoute =
+  AuthenticatedPortalBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 const AuthenticatedPortalBooksRoute =
   AuthenticatedPortalBooksRouteImport.update({
     id: '/books',
@@ -165,6 +175,24 @@ const AuthenticatedPortalDocumentsRoute =
   AuthenticatedPortalDocumentsRouteImport.update({
     id: '/documents',
     path: '/documents',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMessagesRoute =
+  AuthenticatedPortalMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalNotificationsRoute =
+  AuthenticatedPortalNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalProfileRoute =
+  AuthenticatedPortalProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
     getParentRoute: () => AuthenticatedPortalRoute,
   } as any)
 const AuthenticatedPortalRequestsRoute =
@@ -218,8 +246,12 @@ export interface FileRoutesByFullPath {
   '/legal/$slug': typeof LegalSlugRoute
   '/authors/': typeof AuthorsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/portal/books': typeof AuthenticatedPortalBooksRoute
   '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
+  '/portal/messages': typeof AuthenticatedPortalMessagesRoute
+  '/portal/notifications': typeof AuthenticatedPortalNotificationsRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/portal/requests': typeof AuthenticatedPortalRequestsRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
@@ -248,8 +280,12 @@ export interface FileRoutesByTo {
   '/legal/$slug': typeof LegalSlugRoute
   '/authors': typeof AuthorsIndexRoute
   '/resources': typeof ResourcesIndexRoute
+  '/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/portal/books': typeof AuthenticatedPortalBooksRoute
   '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
+  '/portal/messages': typeof AuthenticatedPortalMessagesRoute
+  '/portal/notifications': typeof AuthenticatedPortalNotificationsRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/portal/requests': typeof AuthenticatedPortalRequestsRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
@@ -281,8 +317,12 @@ export interface FileRoutesById {
   '/legal/$slug': typeof LegalSlugRoute
   '/authors/': typeof AuthorsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/_authenticated/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/_authenticated/portal/books': typeof AuthenticatedPortalBooksRoute
   '/_authenticated/portal/documents': typeof AuthenticatedPortalDocumentsRoute
+  '/_authenticated/portal/messages': typeof AuthenticatedPortalMessagesRoute
+  '/_authenticated/portal/notifications': typeof AuthenticatedPortalNotificationsRoute
+  '/_authenticated/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/_authenticated/portal/requests': typeof AuthenticatedPortalRequestsRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
@@ -314,8 +354,12 @@ export interface FileRouteTypes {
     | '/legal/$slug'
     | '/authors/'
     | '/resources/'
+    | '/portal/billing'
     | '/portal/books'
     | '/portal/documents'
+    | '/portal/messages'
+    | '/portal/notifications'
+    | '/portal/profile'
     | '/portal/requests'
     | '/resources/$category/$slug'
     | '/portal/'
@@ -344,8 +388,12 @@ export interface FileRouteTypes {
     | '/legal/$slug'
     | '/authors'
     | '/resources'
+    | '/portal/billing'
     | '/portal/books'
     | '/portal/documents'
+    | '/portal/messages'
+    | '/portal/notifications'
+    | '/portal/profile'
     | '/portal/requests'
     | '/resources/$category/$slug'
     | '/portal'
@@ -376,8 +424,12 @@ export interface FileRouteTypes {
     | '/legal/$slug'
     | '/authors/'
     | '/resources/'
+    | '/_authenticated/portal/billing'
     | '/_authenticated/portal/books'
     | '/_authenticated/portal/documents'
+    | '/_authenticated/portal/messages'
+    | '/_authenticated/portal/notifications'
+    | '/_authenticated/portal/profile'
     | '/_authenticated/portal/requests'
     | '/resources/$category/$slug'
     | '/_authenticated/portal/'
@@ -575,6 +627,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
+    '/_authenticated/portal/billing': {
+      id: '/_authenticated/portal/billing'
+      path: '/billing'
+      fullPath: '/portal/billing'
+      preLoaderRoute: typeof AuthenticatedPortalBillingRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
     '/_authenticated/portal/books': {
       id: '/_authenticated/portal/books'
       path: '/books'
@@ -587,6 +646,27 @@ declare module '@tanstack/react-router' {
       path: '/documents'
       fullPath: '/portal/documents'
       preLoaderRoute: typeof AuthenticatedPortalDocumentsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/messages': {
+      id: '/_authenticated/portal/messages'
+      path: '/messages'
+      fullPath: '/portal/messages'
+      preLoaderRoute: typeof AuthenticatedPortalMessagesRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/notifications': {
+      id: '/_authenticated/portal/notifications'
+      path: '/notifications'
+      fullPath: '/portal/notifications'
+      preLoaderRoute: typeof AuthenticatedPortalNotificationsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/profile': {
+      id: '/_authenticated/portal/profile'
+      path: '/profile'
+      fullPath: '/portal/profile'
+      preLoaderRoute: typeof AuthenticatedPortalProfileRouteImport
       parentRoute: typeof AuthenticatedPortalRoute
     }
     '/_authenticated/portal/requests': {
@@ -628,8 +708,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalBillingRoute: typeof AuthenticatedPortalBillingRoute
   AuthenticatedPortalBooksRoute: typeof AuthenticatedPortalBooksRoute
   AuthenticatedPortalDocumentsRoute: typeof AuthenticatedPortalDocumentsRoute
+  AuthenticatedPortalMessagesRoute: typeof AuthenticatedPortalMessagesRoute
+  AuthenticatedPortalNotificationsRoute: typeof AuthenticatedPortalNotificationsRoute
+  AuthenticatedPortalProfileRoute: typeof AuthenticatedPortalProfileRoute
   AuthenticatedPortalRequestsRoute: typeof AuthenticatedPortalRequestsRoute
   AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
   AuthenticatedPortalAssessmentsIdRoute: typeof AuthenticatedPortalAssessmentsIdRoute
@@ -637,8 +721,12 @@ interface AuthenticatedPortalRouteChildren {
 }
 
 const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalBillingRoute: AuthenticatedPortalBillingRoute,
   AuthenticatedPortalBooksRoute: AuthenticatedPortalBooksRoute,
   AuthenticatedPortalDocumentsRoute: AuthenticatedPortalDocumentsRoute,
+  AuthenticatedPortalMessagesRoute: AuthenticatedPortalMessagesRoute,
+  AuthenticatedPortalNotificationsRoute: AuthenticatedPortalNotificationsRoute,
+  AuthenticatedPortalProfileRoute: AuthenticatedPortalProfileRoute,
   AuthenticatedPortalRequestsRoute: AuthenticatedPortalRequestsRoute,
   AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
   AuthenticatedPortalAssessmentsIdRoute: AuthenticatedPortalAssessmentsIdRoute,
