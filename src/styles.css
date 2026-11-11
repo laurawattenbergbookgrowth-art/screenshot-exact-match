@@ -278,6 +278,22 @@
   }
 }
 
+/* Google sign-in button: colours fixed by Google's branding guidelines (light theme). */
+@utility google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 12px;
+  cursor: pointer;
+  background: #ffffff;
+  border: 1px solid #747775;
+  color: #1f1f1f;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;

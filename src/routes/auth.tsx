@@ -49,15 +49,20 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
-  const target = safePath(search.redirect);
+  const [stored, setStored] = useState<string | undefined>(undefined);
+  const target = safePath(search.redirect ?? stored);
 
   useEffect(() => {
-    if (!authLoading && user) navigate({ to: target, replace: true });
+    if (search.redirect) sessionStorage.setItem("bravonic_after_auth", safePath(search.redirect));
+    else setStored(sessionStorage.getItem("bravonic_after_auth") ?? undefined);
+  }, [search.redirect]);
+
+  useEffect(() => {
+    if (!authLoading && user) {
+      sessionStorage.removeItem("bravonic_after_auth");
+      navigate({ to: target, replace: true });
+    }
   }, [authLoading, user, navigate, target]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && search.redirect) sessionStorage.setItem("bravonic_after_auth", target);
-  }, [search.redirect, target]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -119,7 +124,7 @@ function AuthPage() {
             <>
               {mode !== "forgot" && (
                 <div className="mt-8 space-y-3">
-                  <button type="button" onClick={() => oauth("google")} className="flex h-11 w-full cursor-pointer items-center justify-center gap-[10px] rounded-sm border border-[#747775] bg-[#FFFFFF] px-3 text-sm font-medium text-[#1F1F1F]">
+                  <button type="button" onClick={() => oauth("google")} className="google-button h-11 w-full rounded-sm">
                     <GoogleG /> Continue with Google
                   </button>
                   <button type="button" className="lovable-auth-button w-full" onClick={() => oauth("lovable")}>Continue with Lovable</button>
