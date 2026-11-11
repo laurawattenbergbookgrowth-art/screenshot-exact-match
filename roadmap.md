@@ -3,7 +3,7 @@
 - [x] Design system, header/footer, homepage
 - [x] Public info pages (agents, publishers, opportunities, services, KDP, research, specialist, assessment)
 - [x] Resource Centre, authors, our authors, portfolio
-- [ ] About, team, contact, legal pages
+- [x] About, team, contact, legal pages
 - [ ] Client portal
 - [ ] Admin dashboard (CMS + requests)
 - [ ] Verify build, run tests, browser check
