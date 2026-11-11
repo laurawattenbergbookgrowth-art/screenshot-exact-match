@@ -26,11 +26,15 @@ import { Route as PublishingOpportunitiesRouteImport } from './routes/publishing
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SpecialistSupportRouteImport } from './routes/specialist-support'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as AuthenticatedAdminEnquiriesRouteImport } from './routes/_authenticated/admin.enquiries'
+import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authenticated/admin.feedback'
+import { Route as AuthenticatedAdminSpecialistsRouteImport } from './routes/_authenticated/admin.specialists'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
 import { Route as AuthenticatedPortalBillingRouteImport } from './routes/_authenticated/portal.billing'
 import { Route as AuthenticatedPortalBooksRouteImport } from './routes/_authenticated/portal.books'
@@ -41,6 +45,7 @@ import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authen
 import { Route as AuthenticatedPortalRequestsRouteImport } from './routes/_authenticated/portal.requests'
 import { Route as ResourcesCategoryIndexRouteImport } from './routes/resources.$category.index'
 import { Route as ResourcesCategorySlugRouteImport } from './routes/resources.$category.$slug'
+import { Route as AuthenticatedAdminContentSectionRouteImport } from './routes/_authenticated/admin.content.$section'
 import { Route as AuthenticatedPortalAssessmentsIndexRouteImport } from './routes/_authenticated/portal.assessments.index'
 import { Route as AuthenticatedPortalAssessmentsIdRouteImport } from './routes/_authenticated/portal.assessments.$id'
 
@@ -128,6 +133,11 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
   id: '/portal',
   path: '/portal',
@@ -153,6 +163,24 @@ const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
   path: '/resources/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminEnquiriesRoute =
+  AuthenticatedAdminEnquiriesRouteImport.update({
+    id: '/enquiries',
+    path: '/enquiries',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFeedbackRoute =
+  AuthenticatedAdminFeedbackRouteImport.update({
+    id: '/feedback',
+    path: '/feedback',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSpecialistsRoute =
+  AuthenticatedAdminSpecialistsRouteImport.update({
+    id: '/specialists',
+    path: '/specialists',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedPortalIndexRoute =
   AuthenticatedPortalIndexRouteImport.update({
     id: '/',
@@ -211,6 +239,12 @@ const ResourcesCategorySlugRoute = ResourcesCategorySlugRouteImport.update({
   path: '/resources/$category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminContentSectionRoute =
+  AuthenticatedAdminContentSectionRouteImport.update({
+    id: '/content/$section',
+    path: '/content/$section',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedPortalAssessmentsIndexRoute =
   AuthenticatedPortalAssessmentsIndexRouteImport.update({
     id: '/assessments/',
@@ -241,11 +275,15 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/portal': typeof AuthenticatedPortalRouteWithChildren
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors/': typeof AuthorsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
+  '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
   '/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/portal/books': typeof AuthenticatedPortalBooksRoute
   '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
@@ -256,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
   '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
   '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
   '/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
@@ -276,10 +315,14 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors': typeof AuthorsIndexRoute
   '/resources': typeof ResourcesIndexRoute
+  '/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
+  '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
   '/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/portal/books': typeof AuthenticatedPortalBooksRoute
   '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
@@ -290,6 +333,7 @@ export interface FileRoutesByTo {
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
   '/resources/$category': typeof ResourcesCategoryIndexRoute
+  '/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
   '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
   '/portal/assessments': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
@@ -312,11 +356,15 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors/': typeof AuthorsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
+  '/_authenticated/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
+  '/_authenticated/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/_authenticated/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
   '/_authenticated/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/_authenticated/portal/books': typeof AuthenticatedPortalBooksRoute
   '/_authenticated/portal/documents': typeof AuthenticatedPortalDocumentsRoute
@@ -327,6 +375,7 @@ export interface FileRoutesById {
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/_authenticated/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
   '/_authenticated/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
   '/_authenticated/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
@@ -349,11 +398,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/specialist-support'
     | '/team'
+    | '/admin'
     | '/portal'
     | '/authors/$slug'
     | '/legal/$slug'
     | '/authors/'
     | '/resources/'
+    | '/admin/enquiries'
+    | '/admin/feedback'
+    | '/admin/specialists'
     | '/portal/billing'
     | '/portal/books'
     | '/portal/documents'
@@ -364,6 +417,7 @@ export interface FileRouteTypes {
     | '/resources/$category/$slug'
     | '/portal/'
     | '/resources/$category/'
+    | '/admin/content/$section'
     | '/portal/assessments/$id'
     | '/portal/assessments/'
   fileRoutesByTo: FileRoutesByTo
@@ -384,10 +438,14 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/specialist-support'
     | '/team'
+    | '/admin'
     | '/authors/$slug'
     | '/legal/$slug'
     | '/authors'
     | '/resources'
+    | '/admin/enquiries'
+    | '/admin/feedback'
+    | '/admin/specialists'
     | '/portal/billing'
     | '/portal/books'
     | '/portal/documents'
@@ -398,6 +456,7 @@ export interface FileRouteTypes {
     | '/resources/$category/$slug'
     | '/portal'
     | '/resources/$category'
+    | '/admin/content/$section'
     | '/portal/assessments/$id'
     | '/portal/assessments'
   id:
@@ -419,11 +478,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/specialist-support'
     | '/team'
+    | '/_authenticated/admin'
     | '/_authenticated/portal'
     | '/authors/$slug'
     | '/legal/$slug'
     | '/authors/'
     | '/resources/'
+    | '/_authenticated/admin/enquiries'
+    | '/_authenticated/admin/feedback'
+    | '/_authenticated/admin/specialists'
     | '/_authenticated/portal/billing'
     | '/_authenticated/portal/books'
     | '/_authenticated/portal/documents'
@@ -434,6 +497,7 @@ export interface FileRouteTypes {
     | '/resources/$category/$slug'
     | '/_authenticated/portal/'
     | '/resources/$category/'
+    | '/_authenticated/admin/content/$section'
     | '/_authenticated/portal/assessments/$id'
     | '/_authenticated/portal/assessments/'
   fileRoutesById: FileRoutesById
@@ -585,6 +649,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/portal': {
       id: '/_authenticated/portal'
       path: '/portal'
@@ -619,6 +690,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/resources/'
       preLoaderRoute: typeof ResourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/enquiries': {
+      id: '/_authenticated/admin/enquiries'
+      path: '/enquiries'
+      fullPath: '/admin/enquiries'
+      preLoaderRoute: typeof AuthenticatedAdminEnquiriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/feedback': {
+      id: '/_authenticated/admin/feedback'
+      path: '/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AuthenticatedAdminFeedbackRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/specialists': {
+      id: '/_authenticated/admin/specialists'
+      path: '/specialists'
+      fullPath: '/admin/specialists'
+      preLoaderRoute: typeof AuthenticatedAdminSpecialistsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/portal/': {
       id: '/_authenticated/portal/'
@@ -690,6 +782,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/content/$section': {
+      id: '/_authenticated/admin/content/$section'
+      path: '/content/$section'
+      fullPath: '/admin/content/$section'
+      preLoaderRoute: typeof AuthenticatedAdminContentSectionRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/portal/assessments/': {
       id: '/_authenticated/portal/assessments/'
       path: '/assessments'
@@ -706,6 +805,23 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminEnquiriesRoute: typeof AuthenticatedAdminEnquiriesRoute
+  AuthenticatedAdminFeedbackRoute: typeof AuthenticatedAdminFeedbackRoute
+  AuthenticatedAdminSpecialistsRoute: typeof AuthenticatedAdminSpecialistsRoute
+  AuthenticatedAdminContentSectionRoute: typeof AuthenticatedAdminContentSectionRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminEnquiriesRoute: AuthenticatedAdminEnquiriesRoute,
+  AuthenticatedAdminFeedbackRoute: AuthenticatedAdminFeedbackRoute,
+  AuthenticatedAdminSpecialistsRoute: AuthenticatedAdminSpecialistsRoute,
+  AuthenticatedAdminContentSectionRoute: AuthenticatedAdminContentSectionRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
 interface AuthenticatedPortalRouteChildren {
   AuthenticatedPortalBillingRoute: typeof AuthenticatedPortalBillingRoute
@@ -738,10 +854,12 @@ const AuthenticatedPortalRouteWithChildren =
   AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
 }
 
