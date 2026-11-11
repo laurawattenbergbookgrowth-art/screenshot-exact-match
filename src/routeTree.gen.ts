@@ -32,6 +32,7 @@ import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminEnquiriesRouteImport } from './routes/_authenticated/admin.enquiries'
 import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authenticated/admin.feedback'
 import { Route as AuthenticatedAdminSpecialistsRouteImport } from './routes/_authenticated/admin.specialists'
@@ -45,6 +46,8 @@ import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authen
 import { Route as AuthenticatedPortalRequestsRouteImport } from './routes/_authenticated/portal.requests'
 import { Route as ResourcesCategoryIndexRouteImport } from './routes/resources.$category.index'
 import { Route as ResourcesCategorySlugRouteImport } from './routes/resources.$category.$slug'
+import { Route as AuthenticatedAdminAssessmentsIndexRouteImport } from './routes/_authenticated/admin.assessments.index'
+import { Route as AuthenticatedAdminAssessmentsIdRouteImport } from './routes/_authenticated/admin.assessments.$id'
 import { Route as AuthenticatedAdminContentSectionRouteImport } from './routes/_authenticated/admin.content.$section'
 import { Route as AuthenticatedPortalAssessmentsIndexRouteImport } from './routes/_authenticated/portal.assessments.index'
 import { Route as AuthenticatedPortalAssessmentsIdRouteImport } from './routes/_authenticated/portal.assessments.$id'
@@ -163,6 +166,11 @@ const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
   path: '/resources/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminEnquiriesRoute =
   AuthenticatedAdminEnquiriesRouteImport.update({
     id: '/enquiries',
@@ -239,6 +247,18 @@ const ResourcesCategorySlugRoute = ResourcesCategorySlugRouteImport.update({
   path: '/resources/$category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminAssessmentsIndexRoute =
+  AuthenticatedAdminAssessmentsIndexRouteImport.update({
+    id: '/assessments/',
+    path: '/assessments/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAssessmentsIdRoute =
+  AuthenticatedAdminAssessmentsIdRouteImport.update({
+    id: '/assessments/$id',
+    path: '/assessments/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminContentSectionRoute =
   AuthenticatedAdminContentSectionRouteImport.update({
     id: '/content/$section',
@@ -292,10 +312,13 @@ export interface FileRoutesByFullPath {
   '/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/portal/requests': typeof AuthenticatedPortalRequestsRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/portal/': typeof AuthenticatedPortalIndexRoute
   '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/admin/assessments/$id': typeof AuthenticatedAdminAssessmentsIdRoute
   '/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
   '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/admin/assessments/': typeof AuthenticatedAdminAssessmentsIndexRoute
   '/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -315,7 +338,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
-  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors': typeof AuthorsIndexRoute
@@ -331,10 +353,13 @@ export interface FileRoutesByTo {
   '/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/portal/requests': typeof AuthenticatedPortalRequestsRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/portal': typeof AuthenticatedPortalIndexRoute
   '/resources/$category': typeof ResourcesCategoryIndexRoute
+  '/admin/assessments/$id': typeof AuthenticatedAdminAssessmentsIdRoute
   '/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
   '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/admin/assessments': typeof AuthenticatedAdminAssessmentsIndexRoute
   '/portal/assessments': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRoutesById {
@@ -373,10 +398,13 @@ export interface FileRoutesById {
   '/_authenticated/portal/profile': typeof AuthenticatedPortalProfileRoute
   '/_authenticated/portal/requests': typeof AuthenticatedPortalRequestsRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/_authenticated/admin/assessments/$id': typeof AuthenticatedAdminAssessmentsIdRoute
   '/_authenticated/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
   '/_authenticated/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/_authenticated/admin/assessments/': typeof AuthenticatedAdminAssessmentsIndexRoute
   '/_authenticated/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRouteTypes {
@@ -415,10 +443,13 @@ export interface FileRouteTypes {
     | '/portal/profile'
     | '/portal/requests'
     | '/resources/$category/$slug'
+    | '/admin/'
     | '/portal/'
     | '/resources/$category/'
+    | '/admin/assessments/$id'
     | '/admin/content/$section'
     | '/portal/assessments/$id'
+    | '/admin/assessments/'
     | '/portal/assessments/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -438,7 +469,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/specialist-support'
     | '/team'
-    | '/admin'
     | '/authors/$slug'
     | '/legal/$slug'
     | '/authors'
@@ -454,10 +484,13 @@ export interface FileRouteTypes {
     | '/portal/profile'
     | '/portal/requests'
     | '/resources/$category/$slug'
+    | '/admin'
     | '/portal'
     | '/resources/$category'
+    | '/admin/assessments/$id'
     | '/admin/content/$section'
     | '/portal/assessments/$id'
+    | '/admin/assessments'
     | '/portal/assessments'
   id:
     | '__root__'
@@ -495,10 +528,13 @@ export interface FileRouteTypes {
     | '/_authenticated/portal/profile'
     | '/_authenticated/portal/requests'
     | '/resources/$category/$slug'
+    | '/_authenticated/admin/'
     | '/_authenticated/portal/'
     | '/resources/$category/'
+    | '/_authenticated/admin/assessments/$id'
     | '/_authenticated/admin/content/$section'
     | '/_authenticated/portal/assessments/$id'
+    | '/_authenticated/admin/assessments/'
     | '/_authenticated/portal/assessments/'
   fileRoutesById: FileRoutesById
 }
@@ -691,6 +727,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/enquiries': {
       id: '/_authenticated/admin/enquiries'
       path: '/enquiries'
@@ -782,6 +825,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/assessments/': {
+      id: '/_authenticated/admin/assessments/'
+      path: '/assessments'
+      fullPath: '/admin/assessments/'
+      preLoaderRoute: typeof AuthenticatedAdminAssessmentsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/assessments/$id': {
+      id: '/_authenticated/admin/assessments/$id'
+      path: '/assessments/$id'
+      fullPath: '/admin/assessments/$id'
+      preLoaderRoute: typeof AuthenticatedAdminAssessmentsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/content/$section': {
       id: '/_authenticated/admin/content/$section'
       path: '/content/$section'
@@ -810,14 +867,21 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminEnquiriesRoute: typeof AuthenticatedAdminEnquiriesRoute
   AuthenticatedAdminFeedbackRoute: typeof AuthenticatedAdminFeedbackRoute
   AuthenticatedAdminSpecialistsRoute: typeof AuthenticatedAdminSpecialistsRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminAssessmentsIdRoute: typeof AuthenticatedAdminAssessmentsIdRoute
   AuthenticatedAdminContentSectionRoute: typeof AuthenticatedAdminContentSectionRoute
+  AuthenticatedAdminAssessmentsIndexRoute: typeof AuthenticatedAdminAssessmentsIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminEnquiriesRoute: AuthenticatedAdminEnquiriesRoute,
   AuthenticatedAdminFeedbackRoute: AuthenticatedAdminFeedbackRoute,
   AuthenticatedAdminSpecialistsRoute: AuthenticatedAdminSpecialistsRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminAssessmentsIdRoute: AuthenticatedAdminAssessmentsIdRoute,
   AuthenticatedAdminContentSectionRoute: AuthenticatedAdminContentSectionRoute,
+  AuthenticatedAdminAssessmentsIndexRoute:
+    AuthenticatedAdminAssessmentsIndexRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =
