@@ -1,0 +1,11 @@
+# Bravonic Coreteam roadmap
+- [x] Backend: schema, roles, storage, seed content
+- [x] Design system, header/footer, homepage
+- [x] Public info pages (agents, publishers, opportunities, services, KDP, research, specialist, assessment)
+- [x] Resource Centre, authors, our authors, portfolio
+- [x] About, team, contact, legal pages
+- [ ] Client portal
+- [ ] Admin dashboard (CMS + requests)
+- [ ] Verify build, run tests, browser check
+- [ ] Blocked: featured author records need admin verification (agent details unconfirmed)
+- [ ] Blocked: owner email notifications need a verified email domain

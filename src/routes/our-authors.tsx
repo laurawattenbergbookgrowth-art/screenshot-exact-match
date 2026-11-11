@@ -124,23 +124,23 @@ function FeedbackForm() {
     if (!r.success) {
       const er: Record<string, string> = {};
       r.error.issues.forEach((i) => (er[String(i.path[0])] = i.message));
-      return setErrors(er);
+      return void setErrors(er);
     }
     setErrors({});
     setBusy(true);
     const { error } = await supabase.from("author_feedback").insert({ user_id: user?.id ?? null, full_name: f.full_name.trim(), email: f.email.trim(), service_used: f.service_used.trim() || null, message: f.message.trim(), permission_to_publish: permission });
     setBusy(false);
-    if (error) return toast.error("We couldn't send your feedback. Please try again.");
+    if (error) return void toast.error("We couldn't send your feedback. Please try again.");
     setDone(true);
   }
   if (done) return <div className="border border-border bg-card p-10 text-center"><CheckCircle2 className="mx-auto size-12 text-success" /><h3 className="mt-4 text-3xl text-navy">Thank you for your feedback</h3></div>;
   return (
     <form onSubmit={submit} noValidate className="space-y-5 border border-border bg-card p-6 md:p-9">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full name" htmlFor="fb_name" required error={errors.full_name}><Input id="fb_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
-        <Field label="Email address" htmlFor="fb_email" required error={errors.email}><Input id="fb_email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
-        <Field label="Service used" htmlFor="fb_svc" error={errors.service_used} className="sm:col-span-2"><Input id="fb_svc" value={f.service_used} onChange={(e) => set("service_used", e.target.value)} className="h-11" /></Field>
-        <Field label="Your feedback" htmlFor="fb_msg" required error={errors.message} className="sm:col-span-2"><Textarea id="fb_msg" rows={5} value={f.message} onChange={(e) => set("message", e.target.value)} className="bg-card" /></Field>
+        <Field label="Full name" htmlFor="fb_name" required error={errors["full_name"]}><Input id="fb_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
+        <Field label="Email address" htmlFor="fb_email" required error={errors["email"]}><Input id="fb_email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
+        <Field label="Service used" htmlFor="fb_svc" error={errors["service_used"]} className="sm:col-span-2"><Input id="fb_svc" value={f.service_used} onChange={(e) => set("service_used", e.target.value)} className="h-11" /></Field>
+        <Field label="Your feedback" htmlFor="fb_msg" required error={errors["message"]} className="sm:col-span-2"><Textarea id="fb_msg" rows={5} value={f.message} onChange={(e) => set("message", e.target.value)} className="bg-card" /></Field>
       </div>
       <label className="flex items-start gap-3 text-sm"><Checkbox checked={permission} onCheckedChange={(v) => setPermission(v === true)} className="mt-0.5" /> I give permission for Bravonic Coreteam to publish this feedback with my name.</label>
       <Button type="submit" variant="navy" size="lg" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Send feedback</Button>

@@ -1,16 +1,8 @@
-import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { z } from "zod";
-import { toast } from "sonner";
-import { CheckCircle2, Loader2, PenLine, Users } from "lucide-react";
+import { PenLine, Users } from "lucide-react";
+import { IntroForm } from "@/components/site/request-forms";
 import editorImg from "@/assets/editor-markup.jpg";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/use-auth";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Field, SelectField } from "@/components/site/form";
 import { CheckList, CtaBand, PageHero, Section, SectionHeading } from "@/components/site/blocks";
 import { specialistCategoriesQuery } from "@/lib/queries";
 import { seo } from "@/lib/seo";
@@ -71,60 +63,3 @@ function SpecialistPage() {
   );
 }
 
-const schema = z.object({
-  full_name: z.string().trim().min(2, "Please enter your name").max(120),
-  email: z.string().trim().email("Enter a valid email"),
-  service: z.string().min(1, "Please choose a service"),
-  book_title: z.string().max(200),
-  project_description: z.string().trim().min(20, "Please describe your project in a few sentences").max(3000),
-});
-
-export function IntroForm({ categories }: { categories: string[] }) {
-  const { user } = useAuth();
-  const [f, setF] = useState({ full_name: "", email: "", service: "", book_title: "", project_description: "" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
-  const set = (k: keyof typeof f, v: string) => setF((p) => ({ ...p, [k]: v }));
-  useEffect(() => { if (user?.email) setF((p) => ({ ...p, email: p.email || user.email || "" })); }, [user]);
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const r = schema.safeParse(f);
-    if (!r.success) {
-      const er: Record<string, string> = {};
-      r.error.issues.forEach((i) => (er[String(i.path[0])] = i.message));
-      return setErrors(er);
-    }
-    setErrors({});
-    setBusy(true);
-    const { error } = await supabase.from("specialist_requests").insert({
-      user_id: user?.id ?? null, full_name: f.full_name.trim(), email: f.email.trim(), service: f.service, book_title: f.book_title.trim() || null, project_description: f.project_description.trim(),
-    });
-    setBusy(false);
-    if (error) return toast.error("We couldn't send your request. Please try again.");
-    setDone(true);
-  }
-
-  if (done) {
-    return (
-      <div className="border border-border bg-card p-10 text-center">
-        <CheckCircle2 className="mx-auto size-12 text-success" />
-        <h3 className="mt-4 text-3xl text-navy">Thank you</h3>
-        <p className="mt-2 text-muted-foreground">Your introduction request has been received.{user ? " You can follow its status in your portal." : ""}</p>
-      </div>
-    );
-  }
-  return (
-    <form onSubmit={submit} noValidate className="space-y-5 border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-9">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full name" htmlFor="s_name" required error={errors.full_name}><Input id="s_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
-        <Field label="Email address" htmlFor="s_email" required error={errors.email}><Input id="s_email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
-        <Field label="Service needed" htmlFor="s_service" required error={errors.service}><SelectField id="s_service" value={f.service} onChange={(v) => set("service", v)} options={categories} /></Field>
-        <Field label="Book title" htmlFor="s_book" error={errors.book_title}><Input id="s_book" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
-        <Field label="Describe your project" htmlFor="s_desc" required error={errors.project_description} className="sm:col-span-2"><Textarea id="s_desc" rows={5} value={f.project_description} onChange={(e) => set("project_description", e.target.value)} className="bg-card" /></Field>
-      </div>
-      <Button type="submit" variant="navy" size="lg" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Request free introduction</Button>
-    </form>
-  );
-}

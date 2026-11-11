@@ -67,7 +67,7 @@ function AuthPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const emailOk = z.string().email().safeParse(email).success;
-    if (!emailOk) return toast.error("Please enter a valid email address.");
+    if (!emailOk) return void toast.error("Please enter a valid email address.");
     setBusy(true);
     try {
       if (mode === "forgot") {

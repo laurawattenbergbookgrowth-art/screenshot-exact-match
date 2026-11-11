@@ -10,33 +10,649 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AgentResearchRouteImport } from './routes/agent-research'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthorServicesRouteImport } from './routes/author-services'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as FreeAssessmentRouteImport } from './routes/free-assessment'
+import { Route as KdpSupportRouteImport } from './routes/kdp-support'
+import { Route as LiteraryAgentsRouteImport } from './routes/literary-agents'
+import { Route as OurAuthorsRouteImport } from './routes/our-authors'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PublishersRouteImport } from './routes/publishers'
+import { Route as PublishingOpportunitiesRouteImport } from './routes/publishing-opportunities'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SpecialistSupportRouteImport } from './routes/specialist-support'
+import { Route as TeamRouteImport } from './routes/team'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
+import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
+import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
+import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
+import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminBillingRouteImport } from './routes/_authenticated/admin.billing'
+import { Route as AuthenticatedAdminEnquiriesRouteImport } from './routes/_authenticated/admin.enquiries'
+import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authenticated/admin.feedback'
+import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminSpecialistsRouteImport } from './routes/_authenticated/admin.specialists'
+import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
+import { Route as AuthenticatedPortalBillingRouteImport } from './routes/_authenticated/portal.billing'
+import { Route as AuthenticatedPortalBooksRouteImport } from './routes/_authenticated/portal.books'
+import { Route as AuthenticatedPortalDocumentsRouteImport } from './routes/_authenticated/portal.documents'
+import { Route as AuthenticatedPortalMessagesRouteImport } from './routes/_authenticated/portal.messages'
+import { Route as AuthenticatedPortalNotificationsRouteImport } from './routes/_authenticated/portal.notifications'
+import { Route as AuthenticatedPortalProfileRouteImport } from './routes/_authenticated/portal.profile'
+import { Route as AuthenticatedPortalRequestsRouteImport } from './routes/_authenticated/portal.requests'
+import { Route as ResourcesCategoryIndexRouteImport } from './routes/resources.$category.index'
+import { Route as ResourcesCategorySlugRouteImport } from './routes/resources.$category.$slug'
+import { Route as AuthenticatedAdminAssessmentsIndexRouteImport } from './routes/_authenticated/admin.assessments.index'
+import { Route as AuthenticatedAdminAssessmentsIdRouteImport } from './routes/_authenticated/admin.assessments.$id'
+import { Route as AuthenticatedAdminClientsIndexRouteImport } from './routes/_authenticated/admin.clients.index'
+import { Route as AuthenticatedAdminClientsIdRouteImport } from './routes/_authenticated/admin.clients.$id'
+import { Route as AuthenticatedAdminContentSectionRouteImport } from './routes/_authenticated/admin.content.$section'
+import { Route as AuthenticatedAdminResearchIndexRouteImport } from './routes/_authenticated/admin.research.index'
+import { Route as AuthenticatedAdminResearchIdRouteImport } from './routes/_authenticated/admin.research.$id'
+import { Route as AuthenticatedPortalAssessmentsIndexRouteImport } from './routes/_authenticated/portal.assessments.index'
+import { Route as AuthenticatedPortalAssessmentsIdRouteImport } from './routes/_authenticated/portal.assessments.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentResearchRoute = AgentResearchRouteImport.update({
+  id: '/agent-research',
+  path: '/agent-research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorServicesRoute = AuthorServicesRouteImport.update({
+  id: '/author-services',
+  path: '/author-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeAssessmentRoute = FreeAssessmentRouteImport.update({
+  id: '/free-assessment',
+  path: '/free-assessment',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KdpSupportRoute = KdpSupportRouteImport.update({
+  id: '/kdp-support',
+  path: '/kdp-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiteraryAgentsRoute = LiteraryAgentsRouteImport.update({
+  id: '/literary-agents',
+  path: '/literary-agents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurAuthorsRoute = OurAuthorsRouteImport.update({
+  id: '/our-authors',
+  path: '/our-authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublishersRoute = PublishersRouteImport.update({
+  id: '/publishers',
+  path: '/publishers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublishingOpportunitiesRoute = PublishingOpportunitiesRouteImport.update({
+  id: '/publishing-opportunities',
+  path: '/publishing-opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpecialistSupportRoute = SpecialistSupportRouteImport.update({
+  id: '/specialist-support',
+  path: '/specialist-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPortalRoute = AuthenticatedPortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthorsIndexRoute = AuthorsIndexRouteImport.update({
+  id: '/authors/',
+  path: '/authors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
+  id: '/authors/$slug',
+  path: '/authors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalSlugRoute = LegalSlugRouteImport.update({
+  id: '/legal/$slug',
+  path: '/legal/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
+  id: '/resources/',
+  path: '/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminBillingRoute =
+  AuthenticatedAdminBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEnquiriesRoute =
+  AuthenticatedAdminEnquiriesRouteImport.update({
+    id: '/enquiries',
+    path: '/enquiries',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFeedbackRoute =
+  AuthenticatedAdminFeedbackRouteImport.update({
+    id: '/feedback',
+    path: '/feedback',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMessagesRoute =
+  AuthenticatedAdminMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSpecialistsRoute =
+  AuthenticatedAdminSpecialistsRouteImport.update({
+    id: '/specialists',
+    path: '/specialists',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedPortalIndexRoute =
+  AuthenticatedPortalIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalBillingRoute =
+  AuthenticatedPortalBillingRouteImport.update({
+    id: '/billing',
+    path: '/billing',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalBooksRoute =
+  AuthenticatedPortalBooksRouteImport.update({
+    id: '/books',
+    path: '/books',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalDocumentsRoute =
+  AuthenticatedPortalDocumentsRouteImport.update({
+    id: '/documents',
+    path: '/documents',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalMessagesRoute =
+  AuthenticatedPortalMessagesRouteImport.update({
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalNotificationsRoute =
+  AuthenticatedPortalNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalProfileRoute =
+  AuthenticatedPortalProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalRequestsRoute =
+  AuthenticatedPortalRequestsRouteImport.update({
+    id: '/requests',
+    path: '/requests',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const ResourcesCategoryIndexRoute = ResourcesCategoryIndexRouteImport.update({
+  id: '/resources/$category/',
+  path: '/resources/$category/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesCategorySlugRoute = ResourcesCategorySlugRouteImport.update({
+  id: '/resources/$category/$slug',
+  path: '/resources/$category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminAssessmentsIndexRoute =
+  AuthenticatedAdminAssessmentsIndexRouteImport.update({
+    id: '/assessments/',
+    path: '/assessments/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminAssessmentsIdRoute =
+  AuthenticatedAdminAssessmentsIdRouteImport.update({
+    id: '/assessments/$id',
+    path: '/assessments/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminClientsIndexRoute =
+  AuthenticatedAdminClientsIndexRouteImport.update({
+    id: '/clients/',
+    path: '/clients/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminClientsIdRoute =
+  AuthenticatedAdminClientsIdRouteImport.update({
+    id: '/clients/$id',
+    path: '/clients/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminContentSectionRoute =
+  AuthenticatedAdminContentSectionRouteImport.update({
+    id: '/content/$section',
+    path: '/content/$section',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminResearchIndexRoute =
+  AuthenticatedAdminResearchIndexRouteImport.update({
+    id: '/research/',
+    path: '/research/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminResearchIdRoute =
+  AuthenticatedAdminResearchIdRouteImport.update({
+    id: '/research/$id',
+    path: '/research/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedPortalAssessmentsIndexRoute =
+  AuthenticatedPortalAssessmentsIndexRouteImport.update({
+    id: '/assessments/',
+    path: '/assessments/',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalAssessmentsIdRoute =
+  AuthenticatedPortalAssessmentsIdRouteImport.update({
+    id: '/assessments/$id',
+    path: '/assessments/$id',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/agent-research': typeof AgentResearchRoute
+  '/auth': typeof AuthRoute
+  '/author-services': typeof AuthorServicesRoute
+  '/contact': typeof ContactRoute
+  '/free-assessment': typeof FreeAssessmentRoute
+  '/kdp-support': typeof KdpSupportRoute
+  '/literary-agents': typeof LiteraryAgentsRoute
+  '/our-authors': typeof OurAuthorsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/publishers': typeof PublishersRoute
+  '/publishing-opportunities': typeof PublishingOpportunitiesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/specialist-support': typeof SpecialistSupportRoute
+  '/team': typeof TeamRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/authors/$slug': typeof AuthorsSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/authors/': typeof AuthorsIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
+  '/admin/billing': typeof AuthenticatedAdminBillingRoute
+  '/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
+  '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
+  '/portal/billing': typeof AuthenticatedPortalBillingRoute
+  '/portal/books': typeof AuthenticatedPortalBooksRoute
+  '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
+  '/portal/messages': typeof AuthenticatedPortalMessagesRoute
+  '/portal/notifications': typeof AuthenticatedPortalNotificationsRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/portal/requests': typeof AuthenticatedPortalRequestsRoute
+  '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/portal/': typeof AuthenticatedPortalIndexRoute
+  '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/admin/assessments/$id': typeof AuthenticatedAdminAssessmentsIdRoute
+  '/admin/clients/$id': typeof AuthenticatedAdminClientsIdRoute
+  '/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
+  '/admin/research/$id': typeof AuthenticatedAdminResearchIdRoute
+  '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/admin/assessments/': typeof AuthenticatedAdminAssessmentsIndexRoute
+  '/admin/clients/': typeof AuthenticatedAdminClientsIndexRoute
+  '/admin/research/': typeof AuthenticatedAdminResearchIndexRoute
+  '/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/agent-research': typeof AgentResearchRoute
+  '/auth': typeof AuthRoute
+  '/author-services': typeof AuthorServicesRoute
+  '/contact': typeof ContactRoute
+  '/free-assessment': typeof FreeAssessmentRoute
+  '/kdp-support': typeof KdpSupportRoute
+  '/literary-agents': typeof LiteraryAgentsRoute
+  '/our-authors': typeof OurAuthorsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/publishers': typeof PublishersRoute
+  '/publishing-opportunities': typeof PublishingOpportunitiesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/specialist-support': typeof SpecialistSupportRoute
+  '/team': typeof TeamRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/authors': typeof AuthorsIndexRoute
+  '/resources': typeof ResourcesIndexRoute
+  '/admin/billing': typeof AuthenticatedAdminBillingRoute
+  '/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
+  '/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
+  '/portal/billing': typeof AuthenticatedPortalBillingRoute
+  '/portal/books': typeof AuthenticatedPortalBooksRoute
+  '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
+  '/portal/messages': typeof AuthenticatedPortalMessagesRoute
+  '/portal/notifications': typeof AuthenticatedPortalNotificationsRoute
+  '/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/portal/requests': typeof AuthenticatedPortalRequestsRoute
+  '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/portal': typeof AuthenticatedPortalIndexRoute
+  '/resources/$category': typeof ResourcesCategoryIndexRoute
+  '/admin/assessments/$id': typeof AuthenticatedAdminAssessmentsIdRoute
+  '/admin/clients/$id': typeof AuthenticatedAdminClientsIdRoute
+  '/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
+  '/admin/research/$id': typeof AuthenticatedAdminResearchIdRoute
+  '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/admin/assessments': typeof AuthenticatedAdminAssessmentsIndexRoute
+  '/admin/clients': typeof AuthenticatedAdminClientsIndexRoute
+  '/admin/research': typeof AuthenticatedAdminResearchIndexRoute
+  '/portal/assessments': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/about': typeof AboutRoute
+  '/agent-research': typeof AgentResearchRoute
+  '/auth': typeof AuthRoute
+  '/author-services': typeof AuthorServicesRoute
+  '/contact': typeof ContactRoute
+  '/free-assessment': typeof FreeAssessmentRoute
+  '/kdp-support': typeof KdpSupportRoute
+  '/literary-agents': typeof LiteraryAgentsRoute
+  '/our-authors': typeof OurAuthorsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/publishers': typeof PublishersRoute
+  '/publishing-opportunities': typeof PublishingOpportunitiesRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/specialist-support': typeof SpecialistSupportRoute
+  '/team': typeof TeamRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
+  '/authors/$slug': typeof AuthorsSlugRoute
+  '/legal/$slug': typeof LegalSlugRoute
+  '/authors/': typeof AuthorsIndexRoute
+  '/resources/': typeof ResourcesIndexRoute
+  '/_authenticated/admin/billing': typeof AuthenticatedAdminBillingRoute
+  '/_authenticated/admin/enquiries': typeof AuthenticatedAdminEnquiriesRoute
+  '/_authenticated/admin/feedback': typeof AuthenticatedAdminFeedbackRoute
+  '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
+  '/_authenticated/portal/billing': typeof AuthenticatedPortalBillingRoute
+  '/_authenticated/portal/books': typeof AuthenticatedPortalBooksRoute
+  '/_authenticated/portal/documents': typeof AuthenticatedPortalDocumentsRoute
+  '/_authenticated/portal/messages': typeof AuthenticatedPortalMessagesRoute
+  '/_authenticated/portal/notifications': typeof AuthenticatedPortalNotificationsRoute
+  '/_authenticated/portal/profile': typeof AuthenticatedPortalProfileRoute
+  '/_authenticated/portal/requests': typeof AuthenticatedPortalRequestsRoute
+  '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
+  '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/_authenticated/admin/assessments/$id': typeof AuthenticatedAdminAssessmentsIdRoute
+  '/_authenticated/admin/clients/$id': typeof AuthenticatedAdminClientsIdRoute
+  '/_authenticated/admin/content/$section': typeof AuthenticatedAdminContentSectionRoute
+  '/_authenticated/admin/research/$id': typeof AuthenticatedAdminResearchIdRoute
+  '/_authenticated/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/_authenticated/admin/assessments/': typeof AuthenticatedAdminAssessmentsIndexRoute
+  '/_authenticated/admin/clients/': typeof AuthenticatedAdminClientsIndexRoute
+  '/_authenticated/admin/research/': typeof AuthenticatedAdminResearchIndexRoute
+  '/_authenticated/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/agent-research'
+    | '/auth'
+    | '/author-services'
+    | '/contact'
+    | '/free-assessment'
+    | '/kdp-support'
+    | '/literary-agents'
+    | '/our-authors'
+    | '/portfolio'
+    | '/publishers'
+    | '/publishing-opportunities'
+    | '/reset-password'
+    | '/specialist-support'
+    | '/team'
+    | '/admin'
+    | '/portal'
+    | '/authors/$slug'
+    | '/legal/$slug'
+    | '/authors/'
+    | '/resources/'
+    | '/admin/billing'
+    | '/admin/enquiries'
+    | '/admin/feedback'
+    | '/admin/messages'
+    | '/admin/settings'
+    | '/admin/specialists'
+    | '/portal/billing'
+    | '/portal/books'
+    | '/portal/documents'
+    | '/portal/messages'
+    | '/portal/notifications'
+    | '/portal/profile'
+    | '/portal/requests'
+    | '/resources/$category/$slug'
+    | '/admin/'
+    | '/portal/'
+    | '/resources/$category/'
+    | '/admin/assessments/$id'
+    | '/admin/clients/$id'
+    | '/admin/content/$section'
+    | '/admin/research/$id'
+    | '/portal/assessments/$id'
+    | '/admin/assessments/'
+    | '/admin/clients/'
+    | '/admin/research/'
+    | '/portal/assessments/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/agent-research'
+    | '/auth'
+    | '/author-services'
+    | '/contact'
+    | '/free-assessment'
+    | '/kdp-support'
+    | '/literary-agents'
+    | '/our-authors'
+    | '/portfolio'
+    | '/publishers'
+    | '/publishing-opportunities'
+    | '/reset-password'
+    | '/specialist-support'
+    | '/team'
+    | '/authors/$slug'
+    | '/legal/$slug'
+    | '/authors'
+    | '/resources'
+    | '/admin/billing'
+    | '/admin/enquiries'
+    | '/admin/feedback'
+    | '/admin/messages'
+    | '/admin/settings'
+    | '/admin/specialists'
+    | '/portal/billing'
+    | '/portal/books'
+    | '/portal/documents'
+    | '/portal/messages'
+    | '/portal/notifications'
+    | '/portal/profile'
+    | '/portal/requests'
+    | '/resources/$category/$slug'
+    | '/admin'
+    | '/portal'
+    | '/resources/$category'
+    | '/admin/assessments/$id'
+    | '/admin/clients/$id'
+    | '/admin/content/$section'
+    | '/admin/research/$id'
+    | '/portal/assessments/$id'
+    | '/admin/assessments'
+    | '/admin/clients'
+    | '/admin/research'
+    | '/portal/assessments'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/about'
+    | '/agent-research'
+    | '/auth'
+    | '/author-services'
+    | '/contact'
+    | '/free-assessment'
+    | '/kdp-support'
+    | '/literary-agents'
+    | '/our-authors'
+    | '/portfolio'
+    | '/publishers'
+    | '/publishing-opportunities'
+    | '/reset-password'
+    | '/specialist-support'
+    | '/team'
+    | '/_authenticated/admin'
+    | '/_authenticated/portal'
+    | '/authors/$slug'
+    | '/legal/$slug'
+    | '/authors/'
+    | '/resources/'
+    | '/_authenticated/admin/billing'
+    | '/_authenticated/admin/enquiries'
+    | '/_authenticated/admin/feedback'
+    | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/specialists'
+    | '/_authenticated/portal/billing'
+    | '/_authenticated/portal/books'
+    | '/_authenticated/portal/documents'
+    | '/_authenticated/portal/messages'
+    | '/_authenticated/portal/notifications'
+    | '/_authenticated/portal/profile'
+    | '/_authenticated/portal/requests'
+    | '/resources/$category/$slug'
+    | '/_authenticated/admin/'
+    | '/_authenticated/portal/'
+    | '/resources/$category/'
+    | '/_authenticated/admin/assessments/$id'
+    | '/_authenticated/admin/clients/$id'
+    | '/_authenticated/admin/content/$section'
+    | '/_authenticated/admin/research/$id'
+    | '/_authenticated/portal/assessments/$id'
+    | '/_authenticated/admin/assessments/'
+    | '/_authenticated/admin/clients/'
+    | '/_authenticated/admin/research/'
+    | '/_authenticated/portal/assessments/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AboutRoute: typeof AboutRoute
+  AgentResearchRoute: typeof AgentResearchRoute
+  AuthRoute: typeof AuthRoute
+  AuthorServicesRoute: typeof AuthorServicesRoute
+  ContactRoute: typeof ContactRoute
+  FreeAssessmentRoute: typeof FreeAssessmentRoute
+  KdpSupportRoute: typeof KdpSupportRoute
+  LiteraryAgentsRoute: typeof LiteraryAgentsRoute
+  OurAuthorsRoute: typeof OurAuthorsRoute
+  PortfolioRoute: typeof PortfolioRoute
+  PublishersRoute: typeof PublishersRoute
+  PublishingOpportunitiesRoute: typeof PublishingOpportunitiesRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SpecialistSupportRoute: typeof SpecialistSupportRoute
+  TeamRoute: typeof TeamRoute
+  AuthorsSlugRoute: typeof AuthorsSlugRoute
+  LegalSlugRoute: typeof LegalSlugRoute
+  AuthorsIndexRoute: typeof AuthorsIndexRoute
+  ResourcesIndexRoute: typeof ResourcesIndexRoute
+  ResourcesCategorySlugRoute: typeof ResourcesCategorySlugRoute
+  ResourcesCategoryIndexRoute: typeof ResourcesCategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +664,450 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agent-research': {
+      id: '/agent-research'
+      path: '/agent-research'
+      fullPath: '/agent-research'
+      preLoaderRoute: typeof AgentResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/author-services': {
+      id: '/author-services'
+      path: '/author-services'
+      fullPath: '/author-services'
+      preLoaderRoute: typeof AuthorServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-assessment': {
+      id: '/free-assessment'
+      path: '/free-assessment'
+      fullPath: '/free-assessment'
+      preLoaderRoute: typeof FreeAssessmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kdp-support': {
+      id: '/kdp-support'
+      path: '/kdp-support'
+      fullPath: '/kdp-support'
+      preLoaderRoute: typeof KdpSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/literary-agents': {
+      id: '/literary-agents'
+      path: '/literary-agents'
+      fullPath: '/literary-agents'
+      preLoaderRoute: typeof LiteraryAgentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-authors': {
+      id: '/our-authors'
+      path: '/our-authors'
+      fullPath: '/our-authors'
+      preLoaderRoute: typeof OurAuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publishers': {
+      id: '/publishers'
+      path: '/publishers'
+      fullPath: '/publishers'
+      preLoaderRoute: typeof PublishersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publishing-opportunities': {
+      id: '/publishing-opportunities'
+      path: '/publishing-opportunities'
+      fullPath: '/publishing-opportunities'
+      preLoaderRoute: typeof PublishingOpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/specialist-support': {
+      id: '/specialist-support'
+      path: '/specialist-support'
+      fullPath: '/specialist-support'
+      preLoaderRoute: typeof SpecialistSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/portal': {
+      id: '/_authenticated/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof AuthenticatedPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/authors/': {
+      id: '/authors/'
+      path: '/authors'
+      fullPath: '/authors/'
+      preLoaderRoute: typeof AuthorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors/$slug': {
+      id: '/authors/$slug'
+      path: '/authors/$slug'
+      fullPath: '/authors/$slug'
+      preLoaderRoute: typeof AuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal/$slug': {
+      id: '/legal/$slug'
+      path: '/legal/$slug'
+      fullPath: '/legal/$slug'
+      preLoaderRoute: typeof LegalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/': {
+      id: '/resources/'
+      path: '/resources'
+      fullPath: '/resources/'
+      preLoaderRoute: typeof ResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/billing': {
+      id: '/_authenticated/admin/billing'
+      path: '/billing'
+      fullPath: '/admin/billing'
+      preLoaderRoute: typeof AuthenticatedAdminBillingRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/enquiries': {
+      id: '/_authenticated/admin/enquiries'
+      path: '/enquiries'
+      fullPath: '/admin/enquiries'
+      preLoaderRoute: typeof AuthenticatedAdminEnquiriesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/feedback': {
+      id: '/_authenticated/admin/feedback'
+      path: '/feedback'
+      fullPath: '/admin/feedback'
+      preLoaderRoute: typeof AuthenticatedAdminFeedbackRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/messages': {
+      id: '/_authenticated/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/specialists': {
+      id: '/_authenticated/admin/specialists'
+      path: '/specialists'
+      fullPath: '/admin/specialists'
+      preLoaderRoute: typeof AuthenticatedAdminSpecialistsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/portal/': {
+      id: '/_authenticated/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/billing': {
+      id: '/_authenticated/portal/billing'
+      path: '/billing'
+      fullPath: '/portal/billing'
+      preLoaderRoute: typeof AuthenticatedPortalBillingRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/books': {
+      id: '/_authenticated/portal/books'
+      path: '/books'
+      fullPath: '/portal/books'
+      preLoaderRoute: typeof AuthenticatedPortalBooksRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/documents': {
+      id: '/_authenticated/portal/documents'
+      path: '/documents'
+      fullPath: '/portal/documents'
+      preLoaderRoute: typeof AuthenticatedPortalDocumentsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/messages': {
+      id: '/_authenticated/portal/messages'
+      path: '/messages'
+      fullPath: '/portal/messages'
+      preLoaderRoute: typeof AuthenticatedPortalMessagesRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/notifications': {
+      id: '/_authenticated/portal/notifications'
+      path: '/notifications'
+      fullPath: '/portal/notifications'
+      preLoaderRoute: typeof AuthenticatedPortalNotificationsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/profile': {
+      id: '/_authenticated/portal/profile'
+      path: '/profile'
+      fullPath: '/portal/profile'
+      preLoaderRoute: typeof AuthenticatedPortalProfileRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/requests': {
+      id: '/_authenticated/portal/requests'
+      path: '/requests'
+      fullPath: '/portal/requests'
+      preLoaderRoute: typeof AuthenticatedPortalRequestsRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/resources/$category/': {
+      id: '/resources/$category/'
+      path: '/resources/$category'
+      fullPath: '/resources/$category/'
+      preLoaderRoute: typeof ResourcesCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources/$category/$slug': {
+      id: '/resources/$category/$slug'
+      path: '/resources/$category/$slug'
+      fullPath: '/resources/$category/$slug'
+      preLoaderRoute: typeof ResourcesCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin/assessments/': {
+      id: '/_authenticated/admin/assessments/'
+      path: '/assessments'
+      fullPath: '/admin/assessments/'
+      preLoaderRoute: typeof AuthenticatedAdminAssessmentsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/assessments/$id': {
+      id: '/_authenticated/admin/assessments/$id'
+      path: '/assessments/$id'
+      fullPath: '/admin/assessments/$id'
+      preLoaderRoute: typeof AuthenticatedAdminAssessmentsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/clients/': {
+      id: '/_authenticated/admin/clients/'
+      path: '/clients'
+      fullPath: '/admin/clients/'
+      preLoaderRoute: typeof AuthenticatedAdminClientsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/clients/$id': {
+      id: '/_authenticated/admin/clients/$id'
+      path: '/clients/$id'
+      fullPath: '/admin/clients/$id'
+      preLoaderRoute: typeof AuthenticatedAdminClientsIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/content/$section': {
+      id: '/_authenticated/admin/content/$section'
+      path: '/content/$section'
+      fullPath: '/admin/content/$section'
+      preLoaderRoute: typeof AuthenticatedAdminContentSectionRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/research/': {
+      id: '/_authenticated/admin/research/'
+      path: '/research'
+      fullPath: '/admin/research/'
+      preLoaderRoute: typeof AuthenticatedAdminResearchIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/research/$id': {
+      id: '/_authenticated/admin/research/$id'
+      path: '/research/$id'
+      fullPath: '/admin/research/$id'
+      preLoaderRoute: typeof AuthenticatedAdminResearchIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/portal/assessments/': {
+      id: '/_authenticated/portal/assessments/'
+      path: '/assessments'
+      fullPath: '/portal/assessments/'
+      preLoaderRoute: typeof AuthenticatedPortalAssessmentsIndexRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/assessments/$id': {
+      id: '/_authenticated/portal/assessments/$id'
+      path: '/assessments/$id'
+      fullPath: '/portal/assessments/$id'
+      preLoaderRoute: typeof AuthenticatedPortalAssessmentsIdRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminBillingRoute: typeof AuthenticatedAdminBillingRoute
+  AuthenticatedAdminEnquiriesRoute: typeof AuthenticatedAdminEnquiriesRoute
+  AuthenticatedAdminFeedbackRoute: typeof AuthenticatedAdminFeedbackRoute
+  AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminSpecialistsRoute: typeof AuthenticatedAdminSpecialistsRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminAssessmentsIdRoute: typeof AuthenticatedAdminAssessmentsIdRoute
+  AuthenticatedAdminClientsIdRoute: typeof AuthenticatedAdminClientsIdRoute
+  AuthenticatedAdminContentSectionRoute: typeof AuthenticatedAdminContentSectionRoute
+  AuthenticatedAdminResearchIdRoute: typeof AuthenticatedAdminResearchIdRoute
+  AuthenticatedAdminAssessmentsIndexRoute: typeof AuthenticatedAdminAssessmentsIndexRoute
+  AuthenticatedAdminClientsIndexRoute: typeof AuthenticatedAdminClientsIndexRoute
+  AuthenticatedAdminResearchIndexRoute: typeof AuthenticatedAdminResearchIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminBillingRoute: AuthenticatedAdminBillingRoute,
+  AuthenticatedAdminEnquiriesRoute: AuthenticatedAdminEnquiriesRoute,
+  AuthenticatedAdminFeedbackRoute: AuthenticatedAdminFeedbackRoute,
+  AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminSpecialistsRoute: AuthenticatedAdminSpecialistsRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminAssessmentsIdRoute: AuthenticatedAdminAssessmentsIdRoute,
+  AuthenticatedAdminClientsIdRoute: AuthenticatedAdminClientsIdRoute,
+  AuthenticatedAdminContentSectionRoute: AuthenticatedAdminContentSectionRoute,
+  AuthenticatedAdminResearchIdRoute: AuthenticatedAdminResearchIdRoute,
+  AuthenticatedAdminAssessmentsIndexRoute:
+    AuthenticatedAdminAssessmentsIndexRoute,
+  AuthenticatedAdminClientsIndexRoute: AuthenticatedAdminClientsIndexRoute,
+  AuthenticatedAdminResearchIndexRoute: AuthenticatedAdminResearchIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalBillingRoute: typeof AuthenticatedPortalBillingRoute
+  AuthenticatedPortalBooksRoute: typeof AuthenticatedPortalBooksRoute
+  AuthenticatedPortalDocumentsRoute: typeof AuthenticatedPortalDocumentsRoute
+  AuthenticatedPortalMessagesRoute: typeof AuthenticatedPortalMessagesRoute
+  AuthenticatedPortalNotificationsRoute: typeof AuthenticatedPortalNotificationsRoute
+  AuthenticatedPortalProfileRoute: typeof AuthenticatedPortalProfileRoute
+  AuthenticatedPortalRequestsRoute: typeof AuthenticatedPortalRequestsRoute
+  AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
+  AuthenticatedPortalAssessmentsIdRoute: typeof AuthenticatedPortalAssessmentsIdRoute
+  AuthenticatedPortalAssessmentsIndexRoute: typeof AuthenticatedPortalAssessmentsIndexRoute
+}
+
+const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalBillingRoute: AuthenticatedPortalBillingRoute,
+  AuthenticatedPortalBooksRoute: AuthenticatedPortalBooksRoute,
+  AuthenticatedPortalDocumentsRoute: AuthenticatedPortalDocumentsRoute,
+  AuthenticatedPortalMessagesRoute: AuthenticatedPortalMessagesRoute,
+  AuthenticatedPortalNotificationsRoute: AuthenticatedPortalNotificationsRoute,
+  AuthenticatedPortalProfileRoute: AuthenticatedPortalProfileRoute,
+  AuthenticatedPortalRequestsRoute: AuthenticatedPortalRequestsRoute,
+  AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
+  AuthenticatedPortalAssessmentsIdRoute: AuthenticatedPortalAssessmentsIdRoute,
+  AuthenticatedPortalAssessmentsIndexRoute:
+    AuthenticatedPortalAssessmentsIndexRoute,
+}
+
+const AuthenticatedPortalRouteWithChildren =
+  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AboutRoute: AboutRoute,
+  AgentResearchRoute: AgentResearchRoute,
+  AuthRoute: AuthRoute,
+  AuthorServicesRoute: AuthorServicesRoute,
+  ContactRoute: ContactRoute,
+  FreeAssessmentRoute: FreeAssessmentRoute,
+  KdpSupportRoute: KdpSupportRoute,
+  LiteraryAgentsRoute: LiteraryAgentsRoute,
+  OurAuthorsRoute: OurAuthorsRoute,
+  PortfolioRoute: PortfolioRoute,
+  PublishersRoute: PublishersRoute,
+  PublishingOpportunitiesRoute: PublishingOpportunitiesRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SpecialistSupportRoute: SpecialistSupportRoute,
+  TeamRoute: TeamRoute,
+  AuthorsSlugRoute: AuthorsSlugRoute,
+  LegalSlugRoute: LegalSlugRoute,
+  AuthorsIndexRoute: AuthorsIndexRoute,
+  ResourcesIndexRoute: ResourcesIndexRoute,
+  ResourcesCategorySlugRoute: ResourcesCategorySlugRoute,
+  ResourcesCategoryIndexRoute: ResourcesCategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
