@@ -31,8 +31,11 @@ import { Route as AuthorsIndexRouteImport } from './routes/authors.index'
 import { Route as AuthorsSlugRouteImport } from './routes/authors.$slug'
 import { Route as LegalSlugRouteImport } from './routes/legal.$slug'
 import { Route as ResourcesIndexRouteImport } from './routes/resources.index'
+import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
 import { Route as ResourcesCategoryIndexRouteImport } from './routes/resources.$category.index'
 import { Route as ResourcesCategorySlugRouteImport } from './routes/resources.$category.$slug'
+import { Route as AuthenticatedPortalAssessmentsIndexRouteImport } from './routes/_authenticated/portal.assessments.index'
+import { Route as AuthenticatedPortalAssessmentsIdRouteImport } from './routes/_authenticated/portal.assessments.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -143,6 +146,12 @@ const ResourcesIndexRoute = ResourcesIndexRouteImport.update({
   path: '/resources/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPortalIndexRoute =
+  AuthenticatedPortalIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 const ResourcesCategoryIndexRoute = ResourcesCategoryIndexRouteImport.update({
   id: '/resources/$category/',
   path: '/resources/$category/',
@@ -153,6 +162,18 @@ const ResourcesCategorySlugRoute = ResourcesCategorySlugRouteImport.update({
   path: '/resources/$category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPortalAssessmentsIndexRoute =
+  AuthenticatedPortalAssessmentsIndexRouteImport.update({
+    id: '/assessments/',
+    path: '/assessments/',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
+const AuthenticatedPortalAssessmentsIdRoute =
+  AuthenticatedPortalAssessmentsIdRouteImport.update({
+    id: '/assessments/$id',
+    path: '/assessments/$id',
+    getParentRoute: () => AuthenticatedPortalRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -171,13 +192,16 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
-  '/portal': typeof AuthenticatedPortalRoute
+  '/portal': typeof AuthenticatedPortalRouteWithChildren
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors/': typeof AuthorsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/portal/': typeof AuthenticatedPortalIndexRoute
   '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -196,13 +220,15 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
-  '/portal': typeof AuthenticatedPortalRoute
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors': typeof AuthorsIndexRoute
   '/resources': typeof ResourcesIndexRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/portal': typeof AuthenticatedPortalIndexRoute
   '/resources/$category': typeof ResourcesCategoryIndexRoute
+  '/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/portal/assessments': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -223,13 +249,16 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/specialist-support': typeof SpecialistSupportRoute
   '/team': typeof TeamRoute
-  '/_authenticated/portal': typeof AuthenticatedPortalRoute
+  '/_authenticated/portal': typeof AuthenticatedPortalRouteWithChildren
   '/authors/$slug': typeof AuthorsSlugRoute
   '/legal/$slug': typeof LegalSlugRoute
   '/authors/': typeof AuthorsIndexRoute
   '/resources/': typeof ResourcesIndexRoute
   '/resources/$category/$slug': typeof ResourcesCategorySlugRoute
+  '/_authenticated/portal/': typeof AuthenticatedPortalIndexRoute
   '/resources/$category/': typeof ResourcesCategoryIndexRoute
+  '/_authenticated/portal/assessments/$id': typeof AuthenticatedPortalAssessmentsIdRoute
+  '/_authenticated/portal/assessments/': typeof AuthenticatedPortalAssessmentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -256,7 +285,10 @@ export interface FileRouteTypes {
     | '/authors/'
     | '/resources/'
     | '/resources/$category/$slug'
+    | '/portal/'
     | '/resources/$category/'
+    | '/portal/assessments/$id'
+    | '/portal/assessments/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -275,13 +307,15 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/specialist-support'
     | '/team'
-    | '/portal'
     | '/authors/$slug'
     | '/legal/$slug'
     | '/authors'
     | '/resources'
     | '/resources/$category/$slug'
+    | '/portal'
     | '/resources/$category'
+    | '/portal/assessments/$id'
+    | '/portal/assessments'
   id:
     | '__root__'
     | '/'
@@ -307,7 +341,10 @@ export interface FileRouteTypes {
     | '/authors/'
     | '/resources/'
     | '/resources/$category/$slug'
+    | '/_authenticated/portal/'
     | '/resources/$category/'
+    | '/_authenticated/portal/assessments/$id'
+    | '/_authenticated/portal/assessments/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -492,6 +529,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/portal/': {
+      id: '/_authenticated/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof AuthenticatedPortalIndexRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
     '/resources/$category/': {
       id: '/resources/$category/'
       path: '/resources/$category'
@@ -506,15 +550,45 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesCategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/portal/assessments/': {
+      id: '/_authenticated/portal/assessments/'
+      path: '/assessments'
+      fullPath: '/portal/assessments/'
+      preLoaderRoute: typeof AuthenticatedPortalAssessmentsIndexRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
+    '/_authenticated/portal/assessments/$id': {
+      id: '/_authenticated/portal/assessments/$id'
+      path: '/assessments/$id'
+      fullPath: '/portal/assessments/$id'
+      preLoaderRoute: typeof AuthenticatedPortalAssessmentsIdRouteImport
+      parentRoute: typeof AuthenticatedPortalRoute
+    }
   }
 }
 
+interface AuthenticatedPortalRouteChildren {
+  AuthenticatedPortalIndexRoute: typeof AuthenticatedPortalIndexRoute
+  AuthenticatedPortalAssessmentsIdRoute: typeof AuthenticatedPortalAssessmentsIdRoute
+  AuthenticatedPortalAssessmentsIndexRoute: typeof AuthenticatedPortalAssessmentsIndexRoute
+}
+
+const AuthenticatedPortalRouteChildren: AuthenticatedPortalRouteChildren = {
+  AuthenticatedPortalIndexRoute: AuthenticatedPortalIndexRoute,
+  AuthenticatedPortalAssessmentsIdRoute: AuthenticatedPortalAssessmentsIdRoute,
+  AuthenticatedPortalAssessmentsIndexRoute:
+    AuthenticatedPortalAssessmentsIndexRoute,
+}
+
+const AuthenticatedPortalRouteWithChildren =
+  AuthenticatedPortalRoute._addFileChildren(AuthenticatedPortalRouteChildren)
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedPortalRoute: typeof AuthenticatedPortalRoute
+  AuthenticatedPortalRoute: typeof AuthenticatedPortalRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedPortalRoute: AuthenticatedPortalRoute,
+  AuthenticatedPortalRoute: AuthenticatedPortalRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
