@@ -6,8 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Empty, ErrorNote, Loading, PageTitle, Panel } from "@/components/portal/ui";
 import { ProgressSteps, StatusBadge } from "@/components/portal/StatusBadge";
-import { ResearchForm } from "@/routes/agent-research";
-import { IntroForm } from "@/routes/specialist-support";
+import { IntroForm, ResearchForm } from "@/components/site/request-forms";
 import { Notice } from "@/components/site/blocks";
 import { formatDate } from "@/lib/site";
 
