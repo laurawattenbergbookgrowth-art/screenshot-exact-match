@@ -20,7 +20,7 @@ export function Field({ label, htmlFor, error, hint, required, children, classNa
 
 export function SelectField({ id, value, onChange, options, placeholder }: { id: string; value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]; placeholder?: string | undefined }) {
   return (
-    <Select value={value || undefined} onValueChange={onChange}>
+    <Select value={value} onValueChange={onChange}>
       <SelectTrigger id={id} className="h-11 bg-card">
         <SelectValue placeholder={placeholder ?? "Select…"} />
       </SelectTrigger>
