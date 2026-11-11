@@ -18,7 +18,7 @@ export const Route = createFileRoute("/legal/$slug")({
 
 function LegalPage() {
   const { slug } = Route.useParams();
-  const page = LEGAL_CONTENT[slug];
+  const page = LEGAL_CONTENT[slug]!;
   return (
     <>
       <header className="bg-secondary">

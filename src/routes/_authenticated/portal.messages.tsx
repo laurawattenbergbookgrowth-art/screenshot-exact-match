@@ -31,7 +31,7 @@ function MessagesPage() {
     setBusy(true);
     const { error } = await supabase.from("messages").insert({ client_id: user.id, sender_id: user.id, from_admin: false, body: body.trim() });
     setBusy(false);
-    if (error) return toast.error("Your message could not be sent.");
+    if (error) return void toast.error("Your message could not be sent.");
     setBody("");
     qc.invalidateQueries({ queryKey: ["portal", "messages"] });
   }

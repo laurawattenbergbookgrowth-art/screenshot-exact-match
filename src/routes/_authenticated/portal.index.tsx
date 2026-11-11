@@ -26,7 +26,7 @@ function PortalHome() {
       ]);
       const err = assessments.error ?? research.error ?? intros.error ?? notes.error;
       if (err) throw err;
-      return { name: profile.data?.full_name, assessments: assessments.data, research: research.data, intros: intros.data, notes: notes.data };
+      return { name: profile.data?.full_name, assessments: assessments.data ?? [], research: research.data ?? [], intros: intros.data ?? [], notes: notes.data ?? [] };
     },
   });
   if (q.isLoading) return <Loading />;

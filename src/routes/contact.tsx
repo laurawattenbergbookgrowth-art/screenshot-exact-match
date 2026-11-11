@@ -44,13 +44,13 @@ function ContactPage() {
     if (!r.success) {
       const er: Record<string, string> = {};
       r.error.issues.forEach((i) => (er[String(i.path[0])] = i.message));
-      return setErrors(er);
+      return void setErrors(er);
     }
     setErrors({});
     setBusy(true);
     const { error } = await supabase.from("contact_enquiries").insert({ full_name: f.full_name.trim(), email: f.email.trim(), enquiry_type: f.enquiry_type, subject: f.subject.trim(), message: f.message.trim() });
     setBusy(false);
-    if (error) return toast.error("We couldn't send your message. Please try again.");
+    if (error) return void toast.error("We couldn't send your message. Please try again.");
     setDone(true);
   }
 
@@ -79,11 +79,11 @@ function ContactPage() {
           ) : (
             <form onSubmit={submit} noValidate className="space-y-5 border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-9">
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Full name" htmlFor="c_name" required error={errors.full_name}><Input id="c_name" autoComplete="name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
-                <Field label="Email address" htmlFor="c_email" required error={errors.email}><Input id="c_email" type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
-                <Field label="Type of enquiry" htmlFor="c_type" required error={errors.enquiry_type}><SelectField id="c_type" value={f.enquiry_type} onChange={(v) => set("enquiry_type", v)} options={TYPES} /></Field>
-                <Field label="Subject" htmlFor="c_subject" required error={errors.subject}><Input id="c_subject" value={f.subject} onChange={(e) => set("subject", e.target.value)} className="h-11" /></Field>
-                <Field label="Message" htmlFor="c_msg" required error={errors.message} className="sm:col-span-2"><Textarea id="c_msg" rows={6} value={f.message} onChange={(e) => set("message", e.target.value)} className="bg-card" /></Field>
+                <Field label="Full name" htmlFor="c_name" required error={errors["full_name"]}><Input id="c_name" autoComplete="name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
+                <Field label="Email address" htmlFor="c_email" required error={errors["email"]}><Input id="c_email" type="email" autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
+                <Field label="Type of enquiry" htmlFor="c_type" required error={errors["enquiry_type"]}><SelectField id="c_type" value={f.enquiry_type} onChange={(v) => set("enquiry_type", v)} options={TYPES} /></Field>
+                <Field label="Subject" htmlFor="c_subject" required error={errors["subject"]}><Input id="c_subject" value={f.subject} onChange={(e) => set("subject", e.target.value)} className="h-11" /></Field>
+                <Field label="Message" htmlFor="c_msg" required error={errors["message"]} className="sm:col-span-2"><Textarea id="c_msg" rows={6} value={f.message} onChange={(e) => set("message", e.target.value)} className="bg-card" /></Field>
               </div>
               <Button type="submit" variant="navy" size="lg" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Send message</Button>
             </form>

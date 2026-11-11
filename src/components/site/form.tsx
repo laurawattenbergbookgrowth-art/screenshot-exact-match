@@ -5,7 +5,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export function Field({ label, htmlFor, error, hint, required, children, className }: { label: string; htmlFor: string; error?: string; hint?: string; required?: boolean; children: ReactNode; className?: string }) {
+export function Field({ label, htmlFor, error, hint, required, children, className }: { label: string; htmlFor: string; error?: string | undefined; hint?: string | undefined; required?: boolean | undefined; children: ReactNode; className?: string | undefined }) {
   return (
     <div className={cn("space-y-1.5", className)}>
       <Label htmlFor={htmlFor} className="text-sm font-semibold text-navy">
@@ -18,7 +18,7 @@ export function Field({ label, htmlFor, error, hint, required, children, classNa
   );
 }
 
-export function SelectField({ id, value, onChange, options, placeholder }: { id: string; value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]; placeholder?: string }) {
+export function SelectField({ id, value, onChange, options, placeholder }: { id: string; value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]; placeholder?: string | undefined }) {
   return (
     <Select value={value || undefined} onValueChange={onChange}>
       <SelectTrigger id={id} className="h-11 bg-card">

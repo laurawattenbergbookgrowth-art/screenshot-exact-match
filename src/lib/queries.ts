@@ -17,7 +17,7 @@ import {
 export const siteSettingsQuery = queryOptions({ queryKey: ["site-settings"], queryFn: () => getSiteSettings(), staleTime: 60_000 });
 export const categoriesQuery = queryOptions({ queryKey: ["categories"], queryFn: () => listCategories() });
 export const articlesQuery = (category?: string, limit?: number) =>
-  queryOptions({ queryKey: ["articles", category ?? "all", limit ?? 0], queryFn: () => listArticles({ data: { category, limit } }) });
+  queryOptions({ queryKey: ["articles", category ?? "all", limit ?? 0], queryFn: () => listArticles({ data: { ...(category ? { category } : {}), ...(limit ? { limit } : {}) } }) });
 export const articleQuery = (slug: string) => queryOptions({ queryKey: ["article", slug], queryFn: () => getArticle({ data: { slug } }) });
 export const featuredAuthorsQuery = queryOptions({ queryKey: ["featured-authors"], queryFn: () => listFeaturedAuthors() });
 export const featuredAuthorQuery = (slug: string) =>

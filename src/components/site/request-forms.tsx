@@ -35,7 +35,7 @@ export function ResearchForm({ onDone }: { onDone?: () => void }) {
     if (!r.success) {
       const er: Record<string, string> = {};
       r.error.issues.forEach((i) => (er[String(i.path[0])] = i.message));
-      return setErrors(er);
+      return void setErrors(er);
     }
     setErrors({});
     if (!user) return;
@@ -45,7 +45,7 @@ export function ResearchForm({ onDone }: { onDone?: () => void }) {
       word_count: Number(f.word_count), comparable_titles: f.comparable_titles.trim() || null, scope: f.scope.trim(),
     });
     setBusy(false);
-    if (error) return toast.error("We couldn't submit your request. Please try again.");
+    if (error) return void toast.error("We couldn't submit your request. Please try again.");
     toast.success("Research request submitted.");
     setDone(true);
     onDone?.();
@@ -66,13 +66,13 @@ export function ResearchForm({ onDone }: { onDone?: () => void }) {
     <form onSubmit={submit} noValidate className="space-y-5 border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-9">
       <h3 className="text-3xl text-navy">Request literary-agent research</h3>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Book title" htmlFor="r_title" required error={errors.book_title} className="sm:col-span-2"><Input id="r_title" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
-        <Field label="Genre" htmlFor="r_genre" required error={errors.genre}><SelectField id="r_genre" value={f.genre} onChange={(v) => set("genre", v)} options={GENRES} /></Field>
-        <Field label="Category" htmlFor="r_cat" required error={errors.category}><SelectField id="r_cat" value={f.category} onChange={(v) => set("category", v)} options={CATEGORIES} /></Field>
-        <Field label="Target audience" htmlFor="r_aud" required error={errors.target_audience}><Input id="r_aud" value={f.target_audience} onChange={(e) => set("target_audience", e.target.value)} className="h-11" /></Field>
-        <Field label="Manuscript word count" htmlFor="r_wc" required error={errors.word_count}><Input id="r_wc" inputMode="numeric" value={f.word_count} onChange={(e) => set("word_count", e.target.value.replace(/[^\d]/g, ""))} className="h-11" /></Field>
-        <Field label="Comparable titles" htmlFor="r_comp" error={errors.comparable_titles} className="sm:col-span-2"><Input id="r_comp" value={f.comparable_titles} onChange={(e) => set("comparable_titles", e.target.value)} className="h-11" /></Field>
-        <Field label="What would you like researched?" htmlFor="r_scope" required error={errors.scope} hint="E.g. number of agents, territories (US/UK), any agents to exclude." className="sm:col-span-2"><Textarea id="r_scope" rows={4} value={f.scope} onChange={(e) => set("scope", e.target.value)} className="bg-card" /></Field>
+        <Field label="Book title" htmlFor="r_title" required error={errors["book_title"]} className="sm:col-span-2"><Input id="r_title" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
+        <Field label="Genre" htmlFor="r_genre" required error={errors["genre"]}><SelectField id="r_genre" value={f.genre} onChange={(v) => set("genre", v)} options={GENRES} /></Field>
+        <Field label="Category" htmlFor="r_cat" required error={errors["category"]}><SelectField id="r_cat" value={f.category} onChange={(v) => set("category", v)} options={CATEGORIES} /></Field>
+        <Field label="Target audience" htmlFor="r_aud" required error={errors["target_audience"]}><Input id="r_aud" value={f.target_audience} onChange={(e) => set("target_audience", e.target.value)} className="h-11" /></Field>
+        <Field label="Manuscript word count" htmlFor="r_wc" required error={errors["word_count"]}><Input id="r_wc" inputMode="numeric" value={f.word_count} onChange={(e) => set("word_count", e.target.value.replace(/[^\d]/g, ""))} className="h-11" /></Field>
+        <Field label="Comparable titles" htmlFor="r_comp" error={errors["comparable_titles"]} className="sm:col-span-2"><Input id="r_comp" value={f.comparable_titles} onChange={(e) => set("comparable_titles", e.target.value)} className="h-11" /></Field>
+        <Field label="What would you like researched?" htmlFor="r_scope" required error={errors["scope"]} hint="E.g. number of agents, territories (US/UK), any agents to exclude." className="sm:col-span-2"><Textarea id="r_scope" rows={4} value={f.scope} onChange={(e) => set("scope", e.target.value)} className="bg-card" /></Field>
       </div>
       <Button type="submit" variant="gold" size="lg" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Request a quotation</Button>
     </form>
@@ -102,7 +102,7 @@ export function IntroForm({ categories }: { categories: string[] }) {
     if (!r.success) {
       const er: Record<string, string> = {};
       r.error.issues.forEach((i) => (er[String(i.path[0])] = i.message));
-      return setErrors(er);
+      return void setErrors(er);
     }
     setErrors({});
     setBusy(true);
@@ -110,7 +110,7 @@ export function IntroForm({ categories }: { categories: string[] }) {
       user_id: user?.id ?? null, full_name: f.full_name.trim(), email: f.email.trim(), service: f.service, book_title: f.book_title.trim() || null, project_description: f.project_description.trim(),
     });
     setBusy(false);
-    if (error) return toast.error("We couldn't send your request. Please try again.");
+    if (error) return void toast.error("We couldn't send your request. Please try again.");
     setDone(true);
   }
 
@@ -126,11 +126,11 @@ export function IntroForm({ categories }: { categories: string[] }) {
   return (
     <form onSubmit={submit} noValidate className="space-y-5 border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-9">
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full name" htmlFor="s_name" required error={errors.full_name}><Input id="s_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
-        <Field label="Email address" htmlFor="s_email" required error={errors.email}><Input id="s_email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
-        <Field label="Service needed" htmlFor="s_service" required error={errors.service}><SelectField id="s_service" value={f.service} onChange={(v) => set("service", v)} options={categories} /></Field>
-        <Field label="Book title" htmlFor="s_book" error={errors.book_title}><Input id="s_book" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
-        <Field label="Describe your project" htmlFor="s_desc" required error={errors.project_description} className="sm:col-span-2"><Textarea id="s_desc" rows={5} value={f.project_description} onChange={(e) => set("project_description", e.target.value)} className="bg-card" /></Field>
+        <Field label="Full name" htmlFor="s_name" required error={errors["full_name"]}><Input id="s_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
+        <Field label="Email address" htmlFor="s_email" required error={errors["email"]}><Input id="s_email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
+        <Field label="Service needed" htmlFor="s_service" required error={errors["service"]}><SelectField id="s_service" value={f.service} onChange={(v) => set("service", v)} options={categories} /></Field>
+        <Field label="Book title" htmlFor="s_book" error={errors["book_title"]}><Input id="s_book" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
+        <Field label="Describe your project" htmlFor="s_desc" required error={errors["project_description"]} className="sm:col-span-2"><Textarea id="s_desc" rows={5} value={f.project_description} onChange={(e) => set("project_description", e.target.value)} className="bg-card" /></Field>
       </div>
       <Button type="submit" variant="navy" size="lg" disabled={busy}>{busy && <Loader2 className="animate-spin" />} Request free introduction</Button>
     </form>

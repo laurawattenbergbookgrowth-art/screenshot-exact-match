@@ -31,11 +31,11 @@ function ProfilePage() {
   }, [q.data]);
   async function save() {
     if (!user) return;
-    if (f.website && !/^https?:\/\//.test(f.website)) return toast.error("Website must start with https://");
+    if (f.website && !/^https?:\/\//.test(f.website)) return void toast.error("Website must start with https://");
     setBusy(true);
     const { error } = await supabase.from("profiles").upsert({ id: user.id, email: user.email ?? null, full_name: f.full_name.trim() || null, country: f.country.trim() || null, website: f.website.trim() || null, bio: f.bio.trim() || null });
     setBusy(false);
-    if (error) return toast.error("Could not save your profile.");
+    if (error) return void toast.error("Could not save your profile.");
     toast.success("Profile saved.");
     qc.invalidateQueries({ queryKey: ["portal"] });
   }

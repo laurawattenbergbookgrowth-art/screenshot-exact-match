@@ -116,7 +116,7 @@ function AssessmentForm() {
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((p) => ({ ...p, [k]: v }));
 
   function validate(i: number) {
-    const r = stepSchemas[i].safeParse(f);
+    const r = stepSchemas[i]!.safeParse(f);
     if (r.success) { setErrors({}); return true; }
     const e: Record<string, string> = {};
     r.error.issues.forEach((iss) => { e[String(iss.path[0])] = iss.message; });
@@ -218,10 +218,10 @@ function AssessmentForm() {
           <>
             <h3 className="text-3xl text-navy">Author information</h3>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Full name" htmlFor="full_name" required error={errors.full_name}><Input id="full_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
-              <Field label="Email address" htmlFor="email" required error={errors.email}><Input id="email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
-              <Field label="Country" htmlFor="country" required error={errors.country}><Input id="country" value={f.country} onChange={(e) => set("country", e.target.value)} className="h-11" /></Field>
-              <Field label="Website" htmlFor="website" error={errors.website}><Input id="website" placeholder="https://" value={f.website} onChange={(e) => set("website", e.target.value)} className="h-11" /></Field>
+              <Field label="Full name" htmlFor="full_name" required error={errors["full_name"]}><Input id="full_name" value={f.full_name} onChange={(e) => set("full_name", e.target.value)} className="h-11" /></Field>
+              <Field label="Email address" htmlFor="email" required error={errors["email"]}><Input id="email" type="email" value={f.email} onChange={(e) => set("email", e.target.value)} className="h-11" /></Field>
+              <Field label="Country" htmlFor="country" required error={errors["country"]}><Input id="country" value={f.country} onChange={(e) => set("country", e.target.value)} className="h-11" /></Field>
+              <Field label="Website" htmlFor="website" error={errors["website"]}><Input id="website" placeholder="https://" value={f.website} onChange={(e) => set("website", e.target.value)} className="h-11" /></Field>
             </div>
           </>
         )}
@@ -229,13 +229,13 @@ function AssessmentForm() {
           <>
             <h3 className="text-3xl text-navy">Book information</h3>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Book title" htmlFor="book_title" required error={errors.book_title} className="sm:col-span-2"><Input id="book_title" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
-              <Field label="Genre" htmlFor="genre" required error={errors.genre}><SelectField id="genre" value={f.genre} onChange={(v) => set("genre", v)} options={GENRES} /></Field>
-              <Field label="Book category" htmlFor="category" required error={errors.category}><SelectField id="category" value={f.category} onChange={(v) => set("category", v)} options={CATEGORIES} /></Field>
-              <Field label="Manuscript word count" htmlFor="word_count" required error={errors.word_count}><Input id="word_count" inputMode="numeric" value={f.word_count} onChange={(e) => set("word_count", e.target.value.replace(/[^\d]/g, ""))} className="h-11" /></Field>
-              <Field label="Is the manuscript complete?" htmlFor="manuscript_status" required error={errors.manuscript_status}><SelectField id="manuscript_status" value={f.manuscript_status} onChange={(v) => set("manuscript_status", v)} options={MANUSCRIPT_STATUS} /></Field>
-              <Field label="Short book description" htmlFor="book_description" required error={errors.book_description} className="sm:col-span-2"><Textarea id="book_description" rows={5} value={f.book_description} onChange={(e) => set("book_description", e.target.value)} className="bg-card" /></Field>
-              <Field label="Publishing goal" htmlFor="publishing_goal" required error={errors.publishing_goal} hint="For example: find a literary agent for traditional publication." className="sm:col-span-2"><Input id="publishing_goal" value={f.publishing_goal} onChange={(e) => set("publishing_goal", e.target.value)} className="h-11" /></Field>
+              <Field label="Book title" htmlFor="book_title" required error={errors["book_title"]} className="sm:col-span-2"><Input id="book_title" value={f.book_title} onChange={(e) => set("book_title", e.target.value)} className="h-11" /></Field>
+              <Field label="Genre" htmlFor="genre" required error={errors["genre"]}><SelectField id="genre" value={f.genre} onChange={(v) => set("genre", v)} options={GENRES} /></Field>
+              <Field label="Book category" htmlFor="category" required error={errors["category"]}><SelectField id="category" value={f.category} onChange={(v) => set("category", v)} options={CATEGORIES} /></Field>
+              <Field label="Manuscript word count" htmlFor="word_count" required error={errors["word_count"]}><Input id="word_count" inputMode="numeric" value={f.word_count} onChange={(e) => set("word_count", e.target.value.replace(/[^\d]/g, ""))} className="h-11" /></Field>
+              <Field label="Is the manuscript complete?" htmlFor="manuscript_status" required error={errors["manuscript_status"]}><SelectField id="manuscript_status" value={f.manuscript_status} onChange={(v) => set("manuscript_status", v)} options={MANUSCRIPT_STATUS} /></Field>
+              <Field label="Short book description" htmlFor="book_description" required error={errors["book_description"]} className="sm:col-span-2"><Textarea id="book_description" rows={5} value={f.book_description} onChange={(e) => set("book_description", e.target.value)} className="bg-card" /></Field>
+              <Field label="Publishing goal" htmlFor="publishing_goal" required error={errors["publishing_goal"]} hint="For example: find a literary agent for traditional publication." className="sm:col-span-2"><Input id="publishing_goal" value={f.publishing_goal} onChange={(e) => set("publishing_goal", e.target.value)} className="h-11" /></Field>
             </div>
           </>
         )}
@@ -244,10 +244,10 @@ function AssessmentForm() {
             <h3 className="text-3xl text-navy">Literary agent or publisher</h3>
             <p className="text-sm text-muted-foreground">Tell us whose requirements you would like your materials compared against.</p>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Name of the agent or publisher" htmlFor="target_name" required error={errors.target_name}><Input id="target_name" value={f.target_name} onChange={(e) => set("target_name", e.target.value)} className="h-11" /></Field>
-              <Field label="Agency or publishing company" htmlFor="target_company" error={errors.target_company}><Input id="target_company" value={f.target_company} onChange={(e) => set("target_company", e.target.value)} className="h-11" /></Field>
-              <Field label="Official website" htmlFor="target_website" error={errors.target_website}><Input id="target_website" placeholder="https://" value={f.target_website} onChange={(e) => set("target_website", e.target.value)} className="h-11" /></Field>
-              <Field label="Submission guidelines URL" htmlFor="guidelines_url" error={errors.guidelines_url}><Input id="guidelines_url" placeholder="https://" value={f.guidelines_url} onChange={(e) => set("guidelines_url", e.target.value)} className="h-11" /></Field>
+              <Field label="Name of the agent or publisher" htmlFor="target_name" required error={errors["target_name"]}><Input id="target_name" value={f.target_name} onChange={(e) => set("target_name", e.target.value)} className="h-11" /></Field>
+              <Field label="Agency or publishing company" htmlFor="target_company" error={errors["target_company"]}><Input id="target_company" value={f.target_company} onChange={(e) => set("target_company", e.target.value)} className="h-11" /></Field>
+              <Field label="Official website" htmlFor="target_website" error={errors["target_website"]}><Input id="target_website" placeholder="https://" value={f.target_website} onChange={(e) => set("target_website", e.target.value)} className="h-11" /></Field>
+              <Field label="Submission guidelines URL" htmlFor="guidelines_url" error={errors["guidelines_url"]}><Input id="guidelines_url" placeholder="https://" value={f.guidelines_url} onChange={(e) => set("guidelines_url", e.target.value)} className="h-11" /></Field>
               <div className="sm:col-span-2">
                 <Field label="Upload submission guidelines" htmlFor="guidelines_file" hint="PDF, Word or text file, up to 25 MB.">
                   <label htmlFor="guidelines_file" className="flex cursor-pointer items-center justify-center gap-2 border border-dashed border-input bg-ivory p-5 text-sm text-muted-foreground hover:border-gold">
@@ -294,7 +294,7 @@ function AssessmentForm() {
                 the assessment is not a literary agent's or publisher's review or endorsement, and that no outcome is guaranteed.
               </span>
             </label>
-            {errors.consent && <p id="consent-err" className="text-xs font-medium text-destructive">{errors.consent}</p>}
+            {errors["consent"] && <p id="consent-err" className="text-xs font-medium text-destructive">{errors["consent"]}</p>}
           </>
         )}
         <div className="flex items-center justify-between border-t border-border pt-6">

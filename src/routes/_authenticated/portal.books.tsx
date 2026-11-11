@@ -34,12 +34,12 @@ function BooksPage() {
   });
   async function save() {
     if (!editing || !user) return;
-    if (!editing.title.trim()) return toast.error("Please enter a title.");
+    if (!editing.title.trim()) return void toast.error("Please enter a title.");
     setBusy(true);
     const row = { user_id: user.id, title: editing.title.trim(), genre: editing.genre || null, category: editing.category || null, word_count: editing.word_count ? Number(editing.word_count) : null, manuscript_status: editing.manuscript_status || null, description: editing.description || null, publishing_goal: editing.publishing_goal || null };
     const { error } = editing.id ? await supabase.from("books").update(row).eq("id", editing.id) : await supabase.from("books").insert(row);
     setBusy(false);
-    if (error) return toast.error("Could not save this book.");
+    if (error) return void toast.error("Could not save this book.");
     toast.success("Book saved.");
     setEditing(null);
     qc.invalidateQueries({ queryKey: ["portal", "books"] });
@@ -47,7 +47,7 @@ function BooksPage() {
   async function remove(id: string) {
     if (!confirm("Delete this book record?")) return;
     const { error } = await supabase.from("books").delete().eq("id", id);
-    if (error) return toast.error("Could not delete this book.");
+    if (error) return void toast.error("Could not delete this book.");
     qc.invalidateQueries({ queryKey: ["portal", "books"] });
   }
   const set = (k: keyof Book, v: string) => setEditing((p) => (p ? { ...p, [k]: v } : p));
