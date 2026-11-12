@@ -76,8 +76,27 @@ export const getFeaturedAuthor = createServerFn({ method: "GET" })
       .select("id, slug, author_name, book_title, amazon_url, agent_name, agency, publisher, imprint, author_photo_url, author_photo_credit, cover_url, cover_credit, author_bio, book_summary, reference_links, verification_status, is_published, updated_at")
       .eq("slug", data.slug)
       .maybeSingle();
-    return row;
+    if (!row) return null;
+    const { data: books } = await publicDb()
+      .from("featured_author_books")
+      .select(BOOK_FIELDS)
+      .eq("author_slug", data.slug)
+      .order("sort_order");
+    return { ...row, books: books ?? [] };
   });
+
+const BOOK_FIELDS = "id, author_slug, title, year, publisher, imprint, cover_url, book_url, source_label, source_url";
+
+export const listFeaturedBooks = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await publicDb()
+    .from("featured_author_books")
+    .select(`${BOOK_FIELDS}, featured_authors(author_name, sort_order)`)
+    .order("sort_order");
+  if (error) throw new Error("Could not load books");
+  return (data ?? [])
+    .map(({ featured_authors, ...b }) => ({ ...b, author_name: featured_authors?.author_name ?? "", author_order: featured_authors?.sort_order ?? 0 }))
+    .sort((a, b) => a.author_order - b.author_order);
+});
 
 export const listAgents = createServerFn({ method: "GET" }).handler(async () => {
   const { data } = await publicDb().from("literary_agents").select("id, name, agency, genres, submission_preferences, website_url, guidelines_url, public_info, updated_at").order("sort_order");

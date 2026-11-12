@@ -7,6 +7,7 @@ import {
   listArticles,
   listCategories,
   listFeaturedAuthors,
+  listFeaturedBooks,
   listPortfolio,
   listPublishers,
   listShowcase,
@@ -20,6 +21,7 @@ export const articlesQuery = (category?: string, limit?: number) =>
   queryOptions({ queryKey: ["articles", category ?? "all", limit ?? 0], queryFn: () => listArticles({ data: { ...(category ? { category } : {}), ...(limit ? { limit } : {}) } }) });
 export const articleQuery = (slug: string) => queryOptions({ queryKey: ["article", slug], queryFn: () => getArticle({ data: { slug } }) });
 export const featuredAuthorsQuery = queryOptions({ queryKey: ["featured-authors"], queryFn: () => listFeaturedAuthors() });
+export const featuredBooksQuery = queryOptions({ queryKey: ["featured-books"], queryFn: () => listFeaturedBooks() });
 export const featuredAuthorQuery = (slug: string) =>
   queryOptions({ queryKey: ["featured-author", slug], queryFn: () => getFeaturedAuthor({ data: { slug } }) });
 export const agentsQuery = queryOptions({ queryKey: ["agents"], queryFn: () => listAgents() });

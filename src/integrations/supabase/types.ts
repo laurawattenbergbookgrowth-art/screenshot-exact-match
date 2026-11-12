@@ -518,6 +518,65 @@ export type Database = {
           },
         ]
       }
+      featured_author_books: {
+        Row: {
+          author_slug: string
+          book_url: string | null
+          cover_url: string | null
+          created_at: string
+          id: string
+          imprint: string | null
+          is_published: boolean
+          isbn13: string | null
+          publisher: string | null
+          sort_order: number
+          source_label: string | null
+          source_url: string | null
+          title: string
+          year: number | null
+        }
+        Insert: {
+          author_slug: string
+          book_url?: string | null
+          cover_url?: string | null
+          created_at?: string
+          id?: string
+          imprint?: string | null
+          is_published?: boolean
+          isbn13?: string | null
+          publisher?: string | null
+          sort_order?: number
+          source_label?: string | null
+          source_url?: string | null
+          title: string
+          year?: number | null
+        }
+        Update: {
+          author_slug?: string
+          book_url?: string | null
+          cover_url?: string | null
+          created_at?: string
+          id?: string
+          imprint?: string | null
+          is_published?: boolean
+          isbn13?: string | null
+          publisher?: string | null
+          sort_order?: number
+          source_label?: string | null
+          source_url?: string | null
+          title?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "featured_author_books_author_slug_fkey"
+            columns: ["author_slug"]
+            isOneToOne: false
+            referencedRelation: "featured_authors"
+            referencedColumns: ["slug"]
+          },
+        ]
+      }
       featured_authors: {
         Row: {
           agency: string | null
@@ -535,6 +594,7 @@ export type Database = {
           id: string
           imprint: string | null
           is_published: boolean
+          isbn13: string | null
           publisher: string | null
           reference_links: Json
           slug: string
@@ -559,6 +619,7 @@ export type Database = {
           id?: string
           imprint?: string | null
           is_published?: boolean
+          isbn13?: string | null
           publisher?: string | null
           reference_links?: Json
           slug: string
@@ -583,6 +644,7 @@ export type Database = {
           id?: string
           imprint?: string | null
           is_published?: boolean
+          isbn13?: string | null
           publisher?: string | null
           reference_links?: Json
           slug?: string
