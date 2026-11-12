@@ -28,16 +28,16 @@ const GROUPS = [
     { to: "/admin/feedback", label: "Author feedback", icon: MessagesSquare },
   ] },
   { label: "Website content", links: [
-    { to: "/admin/content/featured-authors", label: "Featured authors", icon: BookMarked },
-    { to: "/admin/content/literary-agents", label: "Agent profiles", icon: UserSquare },
-    { to: "/admin/content/publishers", label: "Publisher profiles", icon: Building2 },
-    { to: "/admin/content/articles", label: "Articles", icon: Newspaper },
-    { to: "/admin/content/categories", label: "Resource categories", icon: Tags },
-    { to: "/admin/content/showcase", label: "Our authors & books", icon: BookOpen },
-    { to: "/admin/content/testimonials", label: "Testimonials", icon: Star },
-    { to: "/admin/content/portfolio", label: "Portfolio", icon: Image },
-    { to: "/admin/content/team", label: "Team", icon: Users },
-    { to: "/admin/content/specialist-categories", label: "Specialist categories", icon: FileText },
+    { to: "/admin/content/$section", section: "featured-authors", label: "Featured authors", icon: BookMarked },
+    { to: "/admin/content/$section", section: "literary-agents", label: "Agent profiles", icon: UserSquare },
+    { to: "/admin/content/$section", section: "publishers", label: "Publisher profiles", icon: Building2 },
+    { to: "/admin/content/$section", section: "articles", label: "Articles", icon: Newspaper },
+    { to: "/admin/content/$section", section: "categories", label: "Resource categories", icon: Tags },
+    { to: "/admin/content/$section", section: "showcase", label: "Our authors & books", icon: BookOpen },
+    { to: "/admin/content/$section", section: "testimonials", label: "Testimonials", icon: Star },
+    { to: "/admin/content/$section", section: "portfolio", label: "Portfolio", icon: Image },
+    { to: "/admin/content/$section", section: "team", label: "Team", icon: Users },
+    { to: "/admin/content/$section", section: "specialist-categories", label: "Specialist categories", icon: FileText },
     { to: "/admin/settings", label: "Website settings", icon: Settings },
   ] },
 ] as const;
@@ -63,7 +63,7 @@ function AdminLayout() {
             <div key={g.label} className="flex gap-1 lg:block">
               <p className="hidden px-3 pb-1.5 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-navy-muted lg:block">{g.label}</p>
               {g.links.map((l) => (
-                <Link key={l.to} to={l.to} activeOptions={{ exact: "exact" in l }} activeProps={{ className: "bg-sidebar-accent text-gold" }} inactiveProps={{ className: "text-navy-foreground/80 hover:bg-sidebar-accent/60" }} className="flex shrink-0 items-center gap-2.5 px-3 py-2 text-sm">
+                <Link key={l.label} to={l.to} params={"section" in l ? { section: l.section } : {}} activeOptions={{ exact: "exact" in l }} activeProps={{ className: "bg-sidebar-accent text-gold" }} inactiveProps={{ className: "text-navy-foreground/80 hover:bg-sidebar-accent/60" }} className="flex shrink-0 items-center gap-2.5 px-3 py-2 text-sm">
                   <l.icon className="size-4" /> {l.label}
                 </Link>
               ))}

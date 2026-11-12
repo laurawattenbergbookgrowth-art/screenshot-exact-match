@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Bravonic Coreteam)
+- Public pages are top-level SSR routes that read through server functions in `src/lib/public.functions.ts` (publishable client + anon RLS); keep query options in `src/lib/queries.ts`. Why: SSR/SEO without exposing private data.
+- Signed-in areas live under `src/routes/_authenticated/` (`portal.*` for authors, `admin.*` for admins) and query the browser Supabase client directly; RLS is the security boundary. Why: these routes are client-only and per-user.
+- Admin access is the `admin` row in `user_roles`, granted by an auth trigger for the configured owner email on confirmation; `admin.tsx` re-checks `has_role` in `beforeLoad`. Why: roles never live on profiles or client state.
+- Simple admin-managed tables use the config-driven `CrudManager` (`src/components/admin/configs.ts`); add a config instead of a new bespoke page. Why: one consistent CMS surface.
+- Author files go to the private `author-documents` bucket at `<user_id>/<assessment_id|general>/...`; public site images go to the private `site-media` bucket and are stored as long-lived signed URLs (public buckets are blocked in this workspace).
+- Featured authors, agents and publishers are public only when `verification_status = 'verified'` AND `is_published`; logic mirrored in `src/lib/visibility.ts` with tests.
+- Client notifications are created by database triggers on status/message/billing changes, not by app code. Why: every admin change notifies consistently.
