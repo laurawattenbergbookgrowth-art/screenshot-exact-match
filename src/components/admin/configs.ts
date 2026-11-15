@@ -124,9 +124,9 @@ export const CONTENT_CONFIGS: Record<string, CrudConfig> = {
   },
   testimonials: {
     table: "testimonials", title: "Testimonials", singular: "Testimonial",
-    description: "Only genuine feedback from real clients. A testimonial is shown only when permission is confirmed AND it is published.",
+    description: "Only genuine feedback from real clients. A testimonial is shown only when permission is confirmed AND it is published. Rows marked Sample are layout previews and can never be published.",
     orderBy: { column: "sort_order" }, defaults: { permission_confirmed: false, is_published: false, sort_order: 0 },
-    listColumns: [{ name: "name", label: "Name" }, { name: "context", label: "Context" }, { name: "permission_confirmed", label: "Permission", bool: true }, { name: "is_published", label: "Published", bool: true }],
+    listColumns: [{ name: "name", label: "Name" }, { name: "context", label: "Context" }, { name: "is_sample", label: "Sample", bool: true }, { name: "permission_confirmed", label: "Permission", bool: true }, { name: "is_published", label: "Published", bool: true }],
     fields: [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "context", label: "Context (service or book)", type: "text" },
