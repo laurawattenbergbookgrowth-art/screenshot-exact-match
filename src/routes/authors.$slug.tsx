@@ -12,7 +12,7 @@ export const Route = createFileRoute("/authors/$slug")({
   loader: async ({ context, params }) => {
     const a = await context.queryClient.ensureQueryData(featuredAuthorQuery(params.slug));
     if (!a) throw notFound();
-    return { name: a.author_name, book: a.book_title, cover: a.cover_url };
+    return { name: a.author_name, book: a.book_title, cover: a.cover_url?.startsWith("https://") ? a.cover_url : null };
   },
   head: ({ loaderData }) =>
     loaderData
