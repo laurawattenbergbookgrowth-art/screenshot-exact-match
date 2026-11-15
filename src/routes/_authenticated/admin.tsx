@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { BookMarked, BookOpen, Building2, ClipboardCheck, FileText, Gauge, Image, Inbox, LogOut, MessageSquare, MessagesSquare, Newspaper, Receipt, Search, Settings, Star, Tags, UserSquare, Users, UsersRound } from "lucide-react";
+import { BookMarked, Eye, BookOpen, Building2, ClipboardCheck, FileText, Gauge, Image, Inbox, LogOut, MessageSquare, MessagesSquare, Newspaper, Receipt, Search, Settings, Star, Tags, UserSquare, Users, UsersRound } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/site/Logo";
 
@@ -36,6 +36,7 @@ const GROUPS = [
     { to: "/admin/content/$section", section: "categories", label: "Resource categories", icon: Tags },
     { to: "/admin/content/$section", section: "showcase", label: "Our authors & books", icon: BookOpen },
     { to: "/admin/content/$section", section: "testimonials", label: "Testimonials", icon: Star },
+    { to: "/admin/testimonials-preview", label: "Review layout preview", icon: Eye },
     { to: "/admin/content/$section", section: "portfolio", label: "Portfolio", icon: Image },
     { to: "/admin/content/$section", section: "team", label: "Team", icon: Users },
     { to: "/admin/content/$section", section: "specialist-categories", label: "Specialist categories", icon: FileText },

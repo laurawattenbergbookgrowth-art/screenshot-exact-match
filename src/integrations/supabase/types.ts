@@ -1119,6 +1119,7 @@ export type Database = {
           created_at: string
           id: string
           is_published: boolean
+          is_sample: boolean
           name: string
           permission_confirmed: boolean
           quote: string
@@ -1129,6 +1130,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_published?: boolean
+          is_sample?: boolean
           name: string
           permission_confirmed?: boolean
           quote: string
@@ -1139,6 +1141,7 @@ export type Database = {
           created_at?: string
           id?: string
           is_published?: boolean
+          is_sample?: boolean
           name?: string
           permission_confirmed?: boolean
           quote?: string

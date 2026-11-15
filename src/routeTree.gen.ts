@@ -39,6 +39,7 @@ import { Route as AuthenticatedAdminFeedbackRouteImport } from './routes/_authen
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminSpecialistsRouteImport } from './routes/_authenticated/admin.specialists'
+import { Route as AuthenticatedAdminTestimonialsPreviewRouteImport } from './routes/_authenticated/admin.testimonials-preview'
 import { Route as AuthenticatedPortalIndexRouteImport } from './routes/_authenticated/portal.index'
 import { Route as AuthenticatedPortalBillingRouteImport } from './routes/_authenticated/portal.billing'
 import { Route as AuthenticatedPortalBooksRouteImport } from './routes/_authenticated/portal.books'
@@ -214,6 +215,12 @@ const AuthenticatedAdminSpecialistsRoute =
     path: '/specialists',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminTestimonialsPreviewRoute =
+  AuthenticatedAdminTestimonialsPreviewRouteImport.update({
+    id: '/testimonials-preview',
+    path: '/testimonials-preview',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedPortalIndexRoute =
   AuthenticatedPortalIndexRouteImport.update({
     id: '/',
@@ -356,6 +363,7 @@ export interface FileRoutesByFullPath {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
+  '/admin/testimonials-preview': typeof AuthenticatedAdminTestimonialsPreviewRoute
   '/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/portal/books': typeof AuthenticatedPortalBooksRoute
   '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
@@ -404,6 +412,7 @@ export interface FileRoutesByTo {
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
+  '/admin/testimonials-preview': typeof AuthenticatedAdminTestimonialsPreviewRoute
   '/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/portal/books': typeof AuthenticatedPortalBooksRoute
   '/portal/documents': typeof AuthenticatedPortalDocumentsRoute
@@ -456,6 +465,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/specialists': typeof AuthenticatedAdminSpecialistsRoute
+  '/_authenticated/admin/testimonials-preview': typeof AuthenticatedAdminTestimonialsPreviewRoute
   '/_authenticated/portal/billing': typeof AuthenticatedPortalBillingRoute
   '/_authenticated/portal/books': typeof AuthenticatedPortalBooksRoute
   '/_authenticated/portal/documents': typeof AuthenticatedPortalDocumentsRoute
@@ -508,6 +518,7 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/settings'
     | '/admin/specialists'
+    | '/admin/testimonials-preview'
     | '/portal/billing'
     | '/portal/books'
     | '/portal/documents'
@@ -556,6 +567,7 @@ export interface FileRouteTypes {
     | '/admin/messages'
     | '/admin/settings'
     | '/admin/specialists'
+    | '/admin/testimonials-preview'
     | '/portal/billing'
     | '/portal/books'
     | '/portal/documents'
@@ -607,6 +619,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/specialists'
+    | '/_authenticated/admin/testimonials-preview'
     | '/_authenticated/portal/billing'
     | '/_authenticated/portal/books'
     | '/_authenticated/portal/documents'
@@ -867,6 +880,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminSpecialistsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/testimonials-preview': {
+      id: '/_authenticated/admin/testimonials-preview'
+      path: '/testimonials-preview'
+      fullPath: '/admin/testimonials-preview'
+      preLoaderRoute: typeof AuthenticatedAdminTestimonialsPreviewRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/portal/': {
       id: '/_authenticated/portal/'
       path: '/'
@@ -1010,6 +1030,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminSpecialistsRoute: typeof AuthenticatedAdminSpecialistsRoute
+  AuthenticatedAdminTestimonialsPreviewRoute: typeof AuthenticatedAdminTestimonialsPreviewRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminAssessmentsIdRoute: typeof AuthenticatedAdminAssessmentsIdRoute
   AuthenticatedAdminClientsIdRoute: typeof AuthenticatedAdminClientsIdRoute
@@ -1027,6 +1048,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminSpecialistsRoute: AuthenticatedAdminSpecialistsRoute,
+  AuthenticatedAdminTestimonialsPreviewRoute:
+    AuthenticatedAdminTestimonialsPreviewRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminAssessmentsIdRoute: AuthenticatedAdminAssessmentsIdRoute,
   AuthenticatedAdminClientsIdRoute: AuthenticatedAdminClientsIdRoute,
