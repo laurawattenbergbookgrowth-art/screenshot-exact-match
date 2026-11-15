@@ -29,6 +29,7 @@ const GROUPS = [
   ] },
   { label: "Website content", links: [
     { to: "/admin/content/$section", section: "featured-authors", label: "Featured authors", icon: BookMarked },
+    { to: "/admin/content/$section", section: "featured-books", label: "Featured authors' books", icon: BookOpen },
     { to: "/admin/content/$section", section: "literary-agents", label: "Agent profiles", icon: UserSquare },
     { to: "/admin/content/$section", section: "publishers", label: "Publisher profiles", icon: Building2 },
     { to: "/admin/content/$section", section: "articles", label: "Articles", icon: Newspaper },

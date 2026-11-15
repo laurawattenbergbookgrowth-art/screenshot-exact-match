@@ -10,8 +10,8 @@ import editorImg from "@/assets/editor-markup.jpg";
 import researchImg from "@/assets/agent-research-desk.jpg";
 import { Button } from "@/components/ui/button";
 import { CheckList, CtaBand, EmptyState, Notice, PublishingPathway, Section, SectionHeading, SplitFeature } from "@/components/site/blocks";
-import { FeaturedAuthorCard, INDUSTRY_EXAMPLES_NOTE } from "@/components/site/FeaturedAuthorCard";
-import { featuredAuthorsQuery, siteSettingsQuery } from "@/lib/queries";
+import { BookCover, FeaturedAuthorCard, INDUSTRY_EXAMPLES_NOTE } from "@/components/site/FeaturedAuthorCard";
+import { featuredAuthorsQuery, featuredBooksQuery, siteSettingsQuery } from "@/lib/queries";
 import { RESOURCE_CATEGORIES } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: ({ context }) =>
-    Promise.all([context.queryClient.ensureQueryData(featuredAuthorsQuery), context.queryClient.ensureQueryData(siteSettingsQuery)]),
+    Promise.all([context.queryClient.ensureQueryData(featuredAuthorsQuery), context.queryClient.ensureQueryData(featuredBooksQuery), context.queryClient.ensureQueryData(siteSettingsQuery)]),
   component: HomePage,
 });
 
@@ -50,6 +50,7 @@ const CATEGORY_BLURBS: Record<string, string> = {
 
 function HomePage() {
   const { data: authors } = useSuspenseQuery(featuredAuthorsQuery);
+  const { data: books } = useSuspenseQuery(featuredBooksQuery);
   const { data: settings } = useSuspenseQuery(siteSettingsQuery);
   const headline = settings?.hero_headline || "Your Book Has Potential. Let's Explore Where It Can Go.";
   const description =
@@ -296,6 +297,18 @@ function HomePage() {
             </EmptyState>
           )}
         </div>
+        {books.length > 0 && (
+          <div className="mt-14">
+            <p className="eyebrow">From the bookshelf</p>
+            <div className="mt-5 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+              {books.slice(0, 16).map((b) => (
+                <Link key={b.id} to="/authors/$slug" params={{ slug: b.author_slug }} aria-label={`${b.title} by ${b.author_name}`} className="block transition-transform duration-300 hover:-translate-y-1">
+                  <BookCover src={b.cover_url} title={b.title} author={b.author_name} />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
         <Notice className="mt-8">{INDUSTRY_EXAMPLES_NOTE}</Notice>
         <Button asChild variant="link" className="mt-4 px-0 text-base">
           <Link to="/authors">View all publishing journeys <ArrowRight /></Link>
