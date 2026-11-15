@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -31,11 +32,7 @@ export function FeaturedAuthorCard({ a }: { a: FeaturedAuthorSummary }) {
     <article className="card-lift flex h-full flex-col border border-border bg-card">
       <div className="grid grid-cols-[1fr_1.1fr] gap-4 p-5">
         <div className="relative">
-          {a.cover_url ? (
-            <img src={a.cover_url} alt={`Cover of ${a.book_title}`} loading="lazy" className="aspect-[2/3] w-full object-cover shadow-[var(--shadow-card)]" />
-          ) : (
-            <TypographicCover title={a.book_title} author={a.author_name} />
-          )}
+          <BookCover src={a.cover_url} title={a.book_title} author={a.author_name} />
         </div>
         <div className="flex flex-col">
           {a.author_photo_url ? (
@@ -68,6 +65,66 @@ export function FeaturedAuthorCard({ a }: { a: FeaturedAuthorSummary }) {
         </Button>
       </div>
     </article>
+  );
+}
+
+export type FeaturedBook = {
+  id: string;
+  author_slug: string;
+  title: string;
+  year: number | null;
+  publisher: string | null;
+  imprint: string | null;
+  cover_url: string | null;
+  book_url: string | null;
+  source_label: string | null;
+  source_url: string | null;
+  author_name?: string;
+};
+
+/** A book cover that falls back to a typographic cover if the image is missing. */
+export function BookCover({ src, title, author, className }: { src: string | null; title: string; author: string; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) return <TypographicCover title={title} author={author} />;
+  return (
+    <img
+      src={src}
+      alt={`Cover of ${title}`}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={className ?? "aspect-[2/3] w-full bg-secondary object-cover shadow-[var(--shadow-card)]"}
+    />
+  );
+}
+
+export function BookTile({ b, author, showAuthor = false }: { b: FeaturedBook; author: string; showAuthor?: boolean }) {
+  const cover = <BookCover src={b.cover_url} title={b.title} author={author} />;
+  return (
+    <figure className="group flex flex-col">
+      {showAuthor ? (
+        <Link to="/authors/$slug" params={{ slug: b.author_slug }} className="block transition-transform duration-300 group-hover:-translate-y-1" aria-label={`${b.title} by ${author}`}>
+          {cover}
+        </Link>
+      ) : b.book_url ? (
+        <a href={b.book_url} target="_blank" rel="noopener noreferrer" className="block transition-transform duration-300 group-hover:-translate-y-1" aria-label={`${b.title} (opens in a new tab)`}>
+          {cover}
+        </a>
+      ) : (
+        cover
+      )}
+      <figcaption className="mt-3">
+        <p className="font-display text-lg leading-tight text-navy">{b.title}</p>
+        {showAuthor && <p className="text-sm text-muted-foreground">{author}</p>}
+        <p className="mt-1 text-xs text-muted-foreground">
+          {[b.imprint ?? b.publisher, b.year].filter(Boolean).join(" · ")}
+        </p>
+        {!showAuthor && b.source_url && (
+          <a href={b.source_url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs text-navy underline decoration-gold underline-offset-4">
+            Source: {b.source_label ?? "reference"} <ExternalLink className="size-3" />
+          </a>
+        )}
+      </figcaption>
+    </figure>
   );
 }
 

@@ -2,8 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CtaBand, Notice, PublishingPathway, Section } from "@/components/site/blocks";
-import { INDUSTRY_EXAMPLES_NOTE, TypographicCover } from "@/components/site/FeaturedAuthorCard";
+import { CtaBand, Notice, PublishingPathway, Section, SectionHeading } from "@/components/site/blocks";
+import { BookCover, BookTile, INDUSTRY_EXAMPLES_NOTE } from "@/components/site/FeaturedAuthorCard";
 import { featuredAuthorQuery } from "@/lib/queries";
 import { formatDate, initials } from "@/lib/site";
 import { seo } from "@/lib/seo";
@@ -12,7 +12,7 @@ export const Route = createFileRoute("/authors/$slug")({
   loader: async ({ context, params }) => {
     const a = await context.queryClient.ensureQueryData(featuredAuthorQuery(params.slug));
     if (!a) throw notFound();
-    return { name: a.author_name, book: a.book_title, cover: a.cover_url };
+    return { name: a.author_name, book: a.book_title, cover: a.cover_url?.startsWith("https://") ? a.cover_url : null };
   },
   head: ({ loaderData }) =>
     loaderData
@@ -31,7 +31,7 @@ function AuthorProfile() {
       <section className="bg-secondary">
         <div className="container-editorial grid gap-12 py-16 md:grid-cols-[280px_1fr] md:py-20">
           <div className="mx-auto w-56 md:w-full">
-            {a.cover_url ? <img src={a.cover_url} alt={`Cover of ${a.book_title}`} className="aspect-[2/3] w-full object-cover shadow-[var(--shadow-lift)]" /> : <TypographicCover title={a.book_title} author={a.author_name} />}
+            <BookCover src={a.cover_url} title={a.book_title} author={a.author_name} className="aspect-[2/3] w-full bg-secondary object-cover shadow-[var(--shadow-lift)]" />
             {a.cover_credit && <p className="mt-2 text-xs text-muted-foreground">Cover: {a.cover_credit}</p>}
           </div>
           <div>
@@ -56,6 +56,17 @@ function AuthorProfile() {
           </div>
         </div>
       </section>
+      {a.books.length > 0 && (
+        <Section tone="cream">
+          <SectionHeading eyebrow="More from this author" title={`More books by ${a.author_name}`} intro="Further titles listed by the author's literary agency, publisher or official website. Each links to its source." />
+          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="col-span-1">
+              <BookTile b={{ id: "main", author_slug: a.slug, title: a.book_title, year: null, publisher: a.publisher, imprint: a.imprint, cover_url: a.cover_url, book_url: a.amazon_url, source_label: null, source_url: null }} author={a.author_name} />
+            </div>
+            {a.books.map((b) => <BookTile key={b.id} b={b} author={a.author_name} />)}
+          </div>
+        </Section>
+      )}
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
           <div>
