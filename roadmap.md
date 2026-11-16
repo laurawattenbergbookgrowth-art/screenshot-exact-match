@@ -11,4 +11,4 @@
 - [ ] Blocked: owner email notifications need a verified email domain
 - [ ] Blocked: admin account must be created by the owner (sign up with bravoniccoreteam@proton.me)
 
-- [ ] Load user-supplied 50 review examples as hidden layout samples (not public; no real authors)
+- [x] Load user-supplied 50 review examples as hidden layout samples (not public; no real authors)
