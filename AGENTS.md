@@ -38,3 +38,4 @@ use the editor.
 - Featured authors, agents and publishers are public only when `verification_status = 'verified'` AND `is_published`; logic mirrored in `src/lib/visibility.ts` with tests.
 - Client notifications are created by database triggers on status/message/billing changes, not by app code. Why: every admin change notifies consistently.
 - Extra titles for featured authors live in `featured_author_books` (keyed by `author_slug`); RLS shows them only when the parent author is verified AND published, and covers are stored as Lovable asset URLs, not hotlinked. Why: one visibility gate and fast, reliable covers.
+- Layout-preview testimonials use `testimonials.is_sample`; a check constraint and the public RLS policy keep samples unpublishable, and they render only at `/admin/testimonials-preview`. Why: preview the design without fake reviews reaching visitors.
