@@ -128,5 +128,3 @@ export function BookTile({ b, author, showAuthor = false }: { b: FeaturedBook; a
   );
 }
 
-export const INDUSTRY_EXAMPLES_NOTE =
-  "These examples are provided to help authors understand the publishing industry and explore publicly available publishing information. They do not represent Bravonic Coreteam clients or partnerships.";

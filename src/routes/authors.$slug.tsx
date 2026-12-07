@@ -2,8 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CtaBand, Notice, PublishingPathway, Section, SectionHeading } from "@/components/site/blocks";
-import { BookCover, BookTile, INDUSTRY_EXAMPLES_NOTE } from "@/components/site/FeaturedAuthorCard";
+import { CtaBand, PublishingPathway, Section, SectionHeading } from "@/components/site/blocks";
+import { BookCover, BookTile } from "@/components/site/FeaturedAuthorCard";
 import { featuredAuthorQuery } from "@/lib/queries";
 import { formatDate, initials } from "@/lib/site";
 import { seo } from "@/lib/seo";
@@ -36,7 +36,8 @@ function AuthorProfile() {
           </div>
           <div>
             <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground"><Link to="/authors" className="hover:text-navy">Publishing Journeys</Link> / {a.author_name}</nav>
-            <div className="mt-6 flex items-center gap-4">
+            <p className="eyebrow mt-6">Publishing industry example</p>
+            <div className="mt-3 flex items-center gap-4">
               {a.author_photo_url ? <img src={a.author_photo_url} alt={a.author_name} className="size-20 rounded-full object-cover" /> : <span aria-hidden className="flex size-20 items-center justify-center rounded-full bg-card font-display text-3xl text-navy">{initials(a.author_name)}</span>}
               <div>
                 <h1 className="text-4xl text-navy md:text-6xl">{a.author_name}</h1>
@@ -45,9 +46,9 @@ function AuthorProfile() {
             </div>
             <p className="mt-4 font-display text-3xl italic text-muted-foreground">{a.book_title}</p>
             {a.book_summary && <p className="mt-4 max-w-2xl leading-relaxed">{a.book_summary}</p>}
-            <dl className="mt-8 grid max-w-2xl gap-px border border-border bg-border sm:grid-cols-2">
+            <dl className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-2">
               {[["Literary agent", a.agent_name], ["Literary agency", a.agency], ["Publisher", a.publisher], ["Imprint", a.imprint]].filter(([, v]) => v).map(([k, v]) => (
-                <div key={k} className="bg-card p-4"><dt className="eyebrow">{k}</dt><dd className="mt-1 font-display text-2xl text-navy">{v}</dd></div>
+                <div key={k} className="border border-border bg-card p-4"><dt className="eyebrow">{k}</dt><dd className="mt-1 font-display text-2xl text-navy">{v}</dd></div>
               ))}
             </dl>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -75,7 +76,6 @@ function AuthorProfile() {
             <div className="mt-6"><PublishingPathway /></div>
           </div>
           <aside className="space-y-6">
-            <Notice>{INDUSTRY_EXAMPLES_NOTE}</Notice>
             {refs.length > 0 && (
               <div className="border border-border p-6">
                 <h3 className="text-2xl text-navy">Sources</h3>

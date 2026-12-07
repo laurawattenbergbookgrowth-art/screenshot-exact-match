@@ -10,7 +10,7 @@ import editorImg from "@/assets/editor-markup.jpg";
 import researchImg from "@/assets/agent-research-desk.jpg";
 import { Button } from "@/components/ui/button";
 import { CheckList, CtaBand, EmptyState, Notice, PublishingPathway, Section, SectionHeading, SplitFeature } from "@/components/site/blocks";
-import { BookCover, FeaturedAuthorCard, INDUSTRY_EXAMPLES_NOTE } from "@/components/site/FeaturedAuthorCard";
+import { BookCover, FeaturedAuthorCard } from "@/components/site/FeaturedAuthorCard";
 import { featuredAuthorsQuery, featuredBooksQuery, siteSettingsQuery } from "@/lib/queries";
 import { RESOURCE_CATEGORIES } from "@/lib/site";
 
@@ -311,7 +311,6 @@ function HomePage() {
             </div>
           </div>
         )}
-        <Notice className="mt-8">{INDUSTRY_EXAMPLES_NOTE}</Notice>
         <Button asChild variant="link" className="mt-4 px-0 text-base">
           <Link to="/authors">View all publishing journeys <ArrowRight /></Link>
         </Button>

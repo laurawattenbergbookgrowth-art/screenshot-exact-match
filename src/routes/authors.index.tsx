@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import bookshopImg from "@/assets/bookshop-interior.jpg";
-import { CtaBand, EmptyState, Notice, PageHero, PublishingPathway, Section, SectionHeading } from "@/components/site/blocks";
-import { BookTile, FeaturedAuthorCard, INDUSTRY_EXAMPLES_NOTE } from "@/components/site/FeaturedAuthorCard";
+import { CtaBand, EmptyState, PageHero, PublishingPathway, Section, SectionHeading } from "@/components/site/blocks";
+import { BookTile, FeaturedAuthorCard } from "@/components/site/FeaturedAuthorCard";
 import { featuredAuthorsQuery, featuredBooksQuery } from "@/lib/queries";
 import { seo } from "@/lib/seo";
 
@@ -24,7 +24,6 @@ function AuthorsPage() {
         <div className="mt-10"><PublishingPathway /></div>
       </Section>
       <Section tone="cream">
-        <Notice className="mb-10">{INDUSTRY_EXAMPLES_NOTE}</Notice>
         {authors.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{authors.map((a) => <FeaturedAuthorCard key={a.slug} a={a} />)}</div>
         ) : (
