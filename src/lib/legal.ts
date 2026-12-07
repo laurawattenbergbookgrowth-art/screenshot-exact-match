@@ -155,7 +155,7 @@ We take care in making introductions, but the specialist is responsible for the 
     body: `${CORE}
 
 ## Featured information
-Author, book, agent, agency, publisher and imprint information shown on this website is drawn from publicly available sources and published only after verification. These examples help authors understand the publishing industry. They do not represent Bravonic Coreteam clients, partnerships or endorsements.
+Author, book, agent, agency, publisher and imprint information shown on this website is drawn from publicly available sources and published only after verification.
 
 ## Assessments
 Our submission-readiness assessment compares your materials with the guidelines you provide. It does not mean an agent or publisher has reviewed, approved or endorsed your work.
