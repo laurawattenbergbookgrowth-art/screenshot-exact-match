@@ -13,3 +13,4 @@
 
 - [x] Load user-supplied 50 review examples as hidden layout samples (not public; no real authors)
 - [x] Restrict public settings and private site image reads for the two selected security findings
+- [x] Publish six supplied team portraits with approved roles, led by founder Abdulsalam, and verify the Team page

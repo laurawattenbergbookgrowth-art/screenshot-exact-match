@@ -16,7 +16,7 @@ function TeamPage() {
   const { data: team } = useSuspenseQuery(teamQuery);
   return (
     <>
-      <PageHero eyebrow="Our team" title="The People Behind Bravonic Coreteam" description="Team profiles are published as they are confirmed." image={discussionImg} compact />
+      <PageHero eyebrow="Our team" title="The People Behind Bravonic Coreteam" description="Meet our team, led by founder Abdulsalam, supporting authors through preparation, research and publishing guidance." image={discussionImg} compact />
       <Section>
         {team.length === 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -32,7 +32,7 @@ function TeamPage() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((m) => (
               <article key={m.id} className="card-lift border border-border bg-card">
-                {m.photo_url ? <img src={m.photo_url} alt={m.name} loading="lazy" className="aspect-[4/5] w-full object-cover" /> : <div className="flex aspect-[4/5] items-center justify-center bg-secondary"><UserRound className="size-12 text-muted-foreground" /></div>}
+                {m.photo_url ? <img src={m.photo_url} alt={m.name} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" /> : <div className="flex aspect-[4/5] items-center justify-center bg-secondary"><UserRound className="size-12 text-muted-foreground" /></div>}
                 <div className="p-6">
                   <h2 className="text-3xl text-navy">{m.name}</h2>
                   {m.title && <p className="text-sm font-semibold uppercase tracking-wider text-gold">{m.title}</p>}
