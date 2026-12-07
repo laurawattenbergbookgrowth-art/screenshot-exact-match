@@ -18,7 +18,7 @@ function AuthorsPage() {
   const { data: books } = useSuspenseQuery(featuredBooksQuery);
   return (
     <>
-      <PageHero eyebrow="Publishing industry examples" title="Discover Authors and Their Publishing Journeys" description="Real-world examples of how the author, literary agent and publisher relationship works — based on publicly available information." image={bookshopImg} compact />
+      <PageHero eyebrow="Publishing industry examples" title="Discover Authors and Their Publishing Journeys" description="Real-world examples of how the author, literary agent and publisher relationship works, based on publicly available information." image={bookshopImg} compact />
       <Section>
         <SectionHeading eyebrow="The pathway" title="Author → Literary Agent → Publisher" intro="Each party plays a distinct role in traditional publishing." />
         <div className="mt-10"><PublishingPathway /></div>

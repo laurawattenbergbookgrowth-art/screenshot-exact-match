@@ -17,7 +17,7 @@ function SpecialistPage() {
   const { data: categories } = useSuspenseQuery(specialistCategoriesQuery);
   return (
     <>
-      <PageHero eyebrow="Specialist support" title="Get the Right Support for Your Submission Preparation" description="Two equally valid options — choose the one that suits your time, skills and budget." image={editorImg} compact />
+      <PageHero eyebrow="Specialist support" title="Get the Right Support for Your Submission Preparation" description="Two equally valid options. Choose the one that suits your time, skills and budget." image={editorImg} compact />
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">
           <article className="border border-border bg-card p-8 md:p-10">
@@ -27,7 +27,7 @@ function SpecialistPage() {
             <p className="mt-4 leading-relaxed text-muted-foreground">
               Many authors prefer to revise their own materials. This option gives you full control over your preparation process and
               lets you develop skills you'll use throughout your writing career. It may involve additional research, learning, time,
-              practice and access to suitable tools — and our Resource Centre is there to help.
+              practice and access to suitable tools, and our Resource Centre is there to help.
             </p>
           </article>
           <article className="border border-gold/60 bg-navy p-8 text-navy-foreground md:p-10">

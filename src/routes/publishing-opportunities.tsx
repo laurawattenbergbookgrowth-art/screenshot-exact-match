@@ -7,7 +7,7 @@ import { CheckList, CtaBand, Notice, PageHero, Section, SectionHeading, SplitFea
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/publishing-opportunities")({
-  head: () => seo("Publishing Opportunities for Authors", "Compare traditional publishing, literary-agent representation, independent presses, self-publishing and hybrid publishing — with clear cautions and preparation steps."),
+  head: () => seo("Publishing Opportunities for Authors", "Compare traditional publishing, literary-agent representation, independent presses, self-publishing and hybrid publishing, with clear cautions and preparation steps."),
   component: OpportunitiesPage,
 });
 
@@ -16,7 +16,7 @@ const PATHS = [
   { t: "Literary-agent representation", d: "An agent represents your work to publishers and negotiates on your behalf. Representation is usually the gateway to larger traditional publishers.", pros: ["Access to agent-only publishers", "Expert negotiation and rights management"], cons: ["Competitive", "Commission on earnings"] },
   { t: "Independent publishing", d: "Small and independent presses publish fewer titles, often with a specific focus. Some accept unagented submissions directly.", pros: ["Closer relationships", "Some open to direct submissions"], cons: ["Smaller advances (or none)", "More limited distribution"] },
   { t: "Self-publishing", d: "You act as the publisher, commissioning editing, design and formatting yourself and publishing through platforms such as Amazon KDP.", pros: ["Full control", "Faster to market; higher royalty share"], cons: ["You pay all costs", "You lead all marketing"] },
-  { t: "Hybrid publishing", d: "Hybrid models vary widely. Typically the author pays towards publishing costs in exchange for services and a higher royalty share.", pros: ["Professional services with more author control"], cons: ["Author pays — costs can be substantial", "Quality and practices vary greatly"] },
+  { t: "Hybrid publishing", d: "Hybrid models vary widely. Typically the author pays towards publishing costs in exchange for services and a higher royalty share.", pros: ["Professional services with more author control"], cons: ["Author pays; costs can be substantial", "Quality and practices vary greatly"] },
 ];
 
 function OpportunitiesPage() {
@@ -25,7 +25,7 @@ function OpportunitiesPage() {
       <PageHero
         eyebrow="Publishing opportunities"
         title="Explore the Pathways Open to Your Book"
-        description="Every book — and every author — is different. Understanding the main publishing routes helps you choose deliberately rather than by default."
+        description="Every book and every author is different. Understanding the main publishing routes helps you choose deliberately rather than by default."
         image={bookshopImg}
       >
         <Button asChild variant="gold" size="lg"><Link to="/free-assessment">Request a Free Book Assessment</Link></Button>
@@ -69,7 +69,7 @@ function OpportunitiesPage() {
           </div>
           <div>
             <h3 className="text-3xl text-navy">Rights and royalties</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Royalties are your share of sales income. Rights — print, ebook, audio, translation, film — can be retained or licensed separately. Knowing which rights you keep matters long-term.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Royalties are your share of sales income. Rights (print, ebook, audio, translation, film) can be retained or licensed separately. Knowing which rights you keep matters long-term.</p>
           </div>
           <div>
             <h3 className="text-3xl text-navy">Preparing a manuscript</h3>

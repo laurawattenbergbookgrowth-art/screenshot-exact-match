@@ -56,7 +56,7 @@ function AboutPage() {
             items={[
               { title: "Transparency", body: "Clear explanations of what each service is, what it costs and what it cannot do." },
               { title: "Professionalism", body: "Careful, well-presented work that respects publishing-industry standards." },
-              { title: "Author-focused support", body: "Your goals and your book come first — you decide every next step." },
+              { title: "Author-focused support", body: "Your goals and your book come first. You decide every next step." },
               { title: "Research and preparation", body: "Decisions grounded in published guidelines and checked information." },
               { title: "Integrity", body: "No invented results, no implied partnerships, no guaranteed outcomes." },
               { title: "Clear communication", body: "Plain language, honest timelines and updates you can follow in your portal." },

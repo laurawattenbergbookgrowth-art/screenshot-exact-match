@@ -53,7 +53,7 @@ function AssessmentPage() {
   const { user, loading } = useAuth();
   return (
     <>
-      <PageHero eyebrow="Free · No obligation" title="Not Sure If Your Book Is Ready for Submission?" description="Compare your available materials against the specific literary-agent or publisher requirements you provide — and see exactly what needs attention." image={checklistImg} compact />
+      <PageHero eyebrow="Free · No obligation" title="Not Sure If Your Book Is Ready for Submission?" description="Compare your available materials against the specific literary-agent or publisher requirements you provide, and see exactly what needs attention." image={checklistImg} compact />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.7fr]">
           <aside className="space-y-8">
@@ -263,7 +263,7 @@ function AssessmentForm() {
         {step === 3 && (
           <>
             <h3 className="text-3xl text-navy">Available submission materials</h3>
-            <p className="text-sm text-muted-foreground">Upload whatever you already have. You can submit even if some documents are not ready yet — that is exactly what the assessment helps identify.</p>
+            <p className="text-sm text-muted-foreground">Upload whatever you already have. You can submit even if some documents are not ready yet. That is exactly what the assessment helps identify.</p>
             <div className="grid gap-4 sm:grid-cols-2">
               {MATERIAL_TYPES.map((d) => (
                 <div key={d.value} className="border border-border p-4">

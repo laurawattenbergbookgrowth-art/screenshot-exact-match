@@ -65,7 +65,7 @@ function ContactPage() {
               {settings?.contact_email ? (
                 <a href={`mailto:${settings.contact_email}`} className="mt-4 flex items-center gap-2 text-navy underline"><Mail className="size-4 text-gold" /> {settings.contact_email}</a>
               ) : (
-                <p className="mt-4 text-sm text-muted-foreground">Please use the form — every enquiry is received by the Bravonic team.</p>
+                <p className="mt-4 text-sm text-muted-foreground">Please use the form. Every enquiry is received by the Bravonic team.</p>
               )}
               {settings?.contact_note && <p className="mt-4 text-sm text-muted-foreground">{settings.contact_note}</p>}
               {socials.length > 0 && (
@@ -75,7 +75,7 @@ function ContactPage() {
             <p className="text-sm text-muted-foreground">Already a client? Messages about an existing project are best sent from your client portal, where your history is kept together.</p>
           </aside>
           {done ? (
-            <div className="border border-border bg-card p-10 text-center"><CheckCircle2 className="mx-auto size-12 text-success" /><h3 className="mt-4 text-3xl text-navy">Message received</h3><p className="mt-2 text-muted-foreground">Thank you — we'll reply to {f.email}.</p></div>
+            <div className="border border-border bg-card p-10 text-center"><CheckCircle2 className="mx-auto size-12 text-success" /><h3 className="mt-4 text-3xl text-navy">Message received</h3><p className="mt-2 text-muted-foreground">Thank you. We'll reply to {f.email}.</p></div>
           ) : (
             <form onSubmit={submit} noValidate className="space-y-5 border border-border bg-card p-6 shadow-[var(--shadow-card)] md:p-9">
               <div className="grid gap-5 sm:grid-cols-2">

@@ -71,7 +71,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bravonic Coreteam — Helping Authors Navigate Publishing Opportunities" },
+      { title: "Bravonic Coreteam | Helping Authors Navigate Publishing Opportunities" },
       { name: "description", content: "Publishing guidance, free submission-readiness assessments and literary-agent research for authors." },
       { name: "author", content: "Bravonic Coreteam" },
       { property: "og:site_name", content: "Bravonic Coreteam" },

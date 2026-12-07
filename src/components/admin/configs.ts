@@ -106,7 +106,7 @@ export const CONTENT_CONFIGS: Record<string, CrudConfig> = {
       { name: "body", label: "Article body (Markdown)", type: "markdown", required: true },
       { name: "byline", label: "Author / byline", type: "text", required: true },
       { name: "published_at", label: "Publication date", type: "datetime" },
-      { name: "cover_url", label: "Cover image", type: "image", hint: "Optional — the category image is used if empty." },
+      { name: "cover_url", label: "Cover image", type: "image", hint: "Optional. The category image is used if empty." },
       { name: "status", label: "Status", type: "select", options: [{ value: "draft", label: "Draft" }, { value: "published", label: "Published" }], required: true },
       { name: "is_demo", label: "Demonstration content", type: "boolean" },
     ],
@@ -118,7 +118,7 @@ export const CONTENT_CONFIGS: Record<string, CrudConfig> = {
     fields: [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "description", label: "Introduction", type: "textarea" },
-      { name: "image_url", label: "Category image", type: "image", hint: "Optional — replaces the default photograph." },
+      { name: "image_url", label: "Category image", type: "image", hint: "Optional. Replaces the default photograph." },
       { name: "sort_order", label: "Sort order", type: "number" },
     ],
   },

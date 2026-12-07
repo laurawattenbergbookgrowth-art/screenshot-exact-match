@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/site";
 export const Route = createFileRoute("/_authenticated/portal/billing")({ component: BillingPage });
 
 export function money(amount: number | null, currency: string) {
-  if (amount == null) return "—";
+  if (amount == null) return "Not provided";
   try { return new Intl.NumberFormat("en-GB", { style: "currency", currency }).format(amount); } catch { return `${currency} ${amount}`; }
 }
 
@@ -37,7 +37,7 @@ function BillingPage() {
               <tbody className="divide-y divide-border">
                 {q.data.map((b) => (
                   <tr key={b.id}>
-                    <td className="py-3 pr-3 capitalize">{b.kind}</td><td className="py-3 pr-3">{b.reference ?? "—"}</td>
+                    <td className="py-3 pr-3 capitalize">{b.kind}</td><td className="py-3 pr-3">{b.reference ?? "Not provided"}</td>
                     <td className="py-3 pr-3"><p className="font-semibold text-navy">{b.title}</p>{b.description && <p className="text-xs text-muted-foreground">{b.description}</p>}</td>
                     <td className="py-3 pr-3 font-semibold">{money(b.amount, b.currency)}</td><td className="py-3 pr-3">{formatDate(b.created_at)}</td><td className="py-3"><StatusBadge status={b.status} /></td>
                   </tr>

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/kdp-support")({
 function KdpPage() {
   return (
     <>
-      <PageHero eyebrow="Amazon KDP support" title="Support for Authors Publishing on Amazon KDP" description="Practical help preparing and improving your Kindle Direct Publishing books — kept separate from our publishing-opportunity services so you always know what you are choosing." image={kdpImg}>
+      <PageHero eyebrow="Amazon KDP support" title="Support for Authors Publishing on Amazon KDP" description="Practical help preparing and improving your Kindle Direct Publishing books, kept separate from our publishing-opportunity services so you always know what you are choosing." image={kdpImg}>
         <Button asChild variant="gold" size="lg"><Link to="/contact">Request a Quotation</Link></Button>
       </PageHero>
       <Section>
@@ -25,7 +25,7 @@ function KdpPage() {
               { title: "Book description optimisation", body: "A reader-focused description that signals genre, introduces character and stakes, and reads well on the product page." },
               { title: "Keyword and category research", body: "Researching accurate, relevant keywords and categories so your book reaches the readers most likely to enjoy it." },
               { title: "A+ Content design", body: "Visual modules for your product page that extend your book's look and message, following Amazon's content rules." },
-              { title: "Book listing improvement", body: "A review of your existing listing — title, subtitle, description, categories and imagery — with prioritised recommendations." },
+              { title: "Book listing improvement", body: "A review of your existing listing (title, subtitle, description, categories and imagery) with prioritised recommendations." },
               { title: "Book marketing guidance", body: "A realistic, sustainable plan for launch and beyond, matched to your time and budget." },
               { title: "Author branding", body: "Consistent author name, bio, imagery and messaging across your book pages, website and profiles." },
             ]}
@@ -40,7 +40,7 @@ function KdpPage() {
               <li key={s} className="flex gap-4"><span className="font-display text-3xl text-gold">{i + 1}</span><span className="pt-2">{s}</span></li>
             ))}
           </ol>
-          <Notice className="mt-6">We do not guarantee rankings, visibility or sales. Amazon's policies and specifications change — we work to the current published guidelines.</Notice>
+          <Notice className="mt-6">We do not guarantee rankings, visibility or sales. Amazon's policies and specifications change. We work to the current published guidelines.</Notice>
           <Button asChild variant="navy" size="lg" className="mt-8"><Link to="/contact">Request a Quotation</Link></Button>
         </SplitFeature>
       </Section>

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/resources/$category/")({
     return { name: cat.name, description: cat.description ?? "" };
   },
   head: ({ loaderData }) =>
-    loaderData ? seo(`${loaderData.name} — Resource Centre`, loaderData.description) : { meta: [{ title: "Resource Centre | Bravonic Coreteam" }, { name: "robots", content: "noindex" }] },
+    loaderData ? seo(`${loaderData.name} | Resource Centre`, loaderData.description) : { meta: [{ title: "Resource Centre | Bravonic Coreteam" }, { name: "robots", content: "noindex" }] },
   component: CategoryPage,
 });
 

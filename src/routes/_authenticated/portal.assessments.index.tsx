@@ -31,7 +31,7 @@ function AssessmentsList() {
                 <Link to="/portal/assessments/$id" params={{ id: a.id }} className="flex flex-wrap items-center justify-between gap-3 py-4 hover:bg-ivory">
                   <div>
                     <p className="font-display text-2xl text-navy">{a.book_title}</p>
-                    <p className="text-xs text-muted-foreground">Compared against {a.target_name ?? "—"} · submitted {formatDate(a.created_at)}</p>
+                    <p className="text-xs text-muted-foreground">Compared against {a.target_name ?? "Not provided"} · submitted {formatDate(a.created_at)}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     {a.results_shared && <span className="text-xs font-semibold text-success">Results ready</span>}

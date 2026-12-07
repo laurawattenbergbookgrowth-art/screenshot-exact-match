@@ -24,7 +24,7 @@ export const LEGAL_CONTENT: Record<string, { title: string; intro: string; body:
 - **Basic technical data** needed to keep the website secure and working.
 
 ## How we use it
-We use your information to provide the services you request — for example, to carry out a submission-readiness assessment, prepare a quotation, deliver research, arrange a specialist introduction you have asked for, or reply to an enquiry. We do not sell your personal information.
+We use your information to provide the services you request, for example, to carry out a submission-readiness assessment, prepare a quotation, deliver research, arrange a specialist introduction you have asked for, or reply to an enquiry. We do not sell your personal information.
 
 ## Sharing
 We share information only where needed to deliver a service you requested (for example, with an independent specialist **after you ask for an introduction**), with service providers who host our website and data, or where required by law.
@@ -120,7 +120,7 @@ Project updates, messages, quotations, invoices and deliverables are shared thro
 Manuscripts, unpublished books, query letters, synopses, proposals and personal information are treated as confidential.
 
 ## Private storage
-- Files you upload are stored in **private storage** — they are never publicly accessible.
+- Files you upload are stored in **private storage**. They are never publicly accessible.
 - Each author can access **only their own files**.
 - Authorised Bravonic staff can access files only to provide the services you requested.
 
@@ -137,7 +137,7 @@ Uploading your work does not transfer any rights to us. You remain the owner of 
     title: "Independent Specialist Disclaimer",
     intro: "Important information about independent specialist introductions.",
     body: `## How introductions work
-At your request, Bravonic Coreteam may introduce you to an independent professional — such as an editor, proofreader, formatter or consultant — whose skills appear to match your needs.
+At your request, Bravonic Coreteam may introduce you to an independent professional, such as an editor, proofreader, formatter or consultant, whose skills appear to match your needs.
 
 ## Please note
 - The introduction from Bravonic Coreteam is **free**.
@@ -151,7 +151,7 @@ We take care in making introductions, but the specialist is responsible for the 
   },
   "publishing-and-literary-agent-disclaimer": {
     title: "Publishing and Literary-Agent Disclaimer",
-    intro: "What Bravonic Coreteam is — and is not — in relation to agents and publishers.",
+    intro: "What Bravonic Coreteam is and is not in relation to agents and publishers.",
     body: `${CORE}
 
 ## Featured information

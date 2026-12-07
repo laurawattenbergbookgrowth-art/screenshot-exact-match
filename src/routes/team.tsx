@@ -24,7 +24,7 @@ function TeamPage() {
               <div key={i} className="border border-dashed border-border bg-ivory p-8 text-center">
                 <span className="mx-auto flex size-28 items-center justify-center rounded-full bg-secondary"><UserRound className="size-10 text-muted-foreground" /></span>
                 <p className="mt-5 text-2xl text-navy">Team profile</p>
-                <p className="mt-1 text-sm text-muted-foreground">Placeholder — details to be added.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Placeholder. Details to be added.</p>
               </div>
             ))}
           </div>

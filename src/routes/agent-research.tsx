@@ -22,7 +22,7 @@ function AgentResearchPage() {
       <Section>
         <SplitFeature image={agentImg} imageAlt="An agent's desk with query letters">
           <SectionHeading eyebrow="What we research" title="Matching Your Book to Agent Interests" />
-          <p className="mt-6 leading-relaxed text-muted-foreground">We use publicly available information — agency websites, published wish lists and submission guidelines — to identify agents who may be a fit, considering:</p>
+          <p className="mt-6 leading-relaxed text-muted-foreground">We use publicly available information from agency websites, published wish lists and submission guidelines to identify agents who may be a fit, considering:</p>
           <CheckList className="mt-5" items={["Book genre and category", "Target audience", "Manuscript word count", "Agent interests and current wish lists", "Agency submission policies and open/closed status", "Relevant publishing experience"]} />
         </SplitFeature>
       </Section>

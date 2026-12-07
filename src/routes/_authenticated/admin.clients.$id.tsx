@@ -63,7 +63,7 @@ function ClientDetail() {
       <div className="grid gap-6 2xl:grid-cols-2">
         <Panel title="Profile">
           <dl className="grid gap-3 text-sm sm:grid-cols-2">
-            {[["Country", d.p.country], ["Website", d.p.website], ["Bio", d.p.bio]].map(([k, v]) => <div key={k}><dt className="text-xs uppercase tracking-wider text-muted-foreground">{k}</dt><dd className="whitespace-pre-line">{v || "—"}</dd></div>)}
+            {[["Country", d.p.country], ["Website", d.p.website], ["Bio", d.p.bio]].map(([k, v]) => <div key={k}><dt className="text-xs uppercase tracking-wider text-muted-foreground">{k}</dt><dd className="whitespace-pre-line">{v || "Not provided"}</dd></div>)}
           </dl>
         </Panel>
         <Panel title="Books">

@@ -110,7 +110,7 @@ function AuthPage() {
         <div className="relative flex h-full flex-col justify-end p-14 text-navy-foreground">
           <p className="eyebrow">Client portal</p>
           <h2 className="mt-3 max-w-md text-5xl text-navy-foreground">Your private space for every publishing step.</h2>
-          <p className="mt-4 max-w-md text-navy-foreground/80">Request assessments, upload documents securely, follow progress and read your results — visible only to you and the Bravonic team.</p>
+          <p className="mt-4 max-w-md text-navy-foreground/80">Request assessments, upload documents securely, follow progress and read your results, visible only to you and the Bravonic team.</p>
         </div>
       </div>
       <div className="flex items-center justify-center px-5 py-16">

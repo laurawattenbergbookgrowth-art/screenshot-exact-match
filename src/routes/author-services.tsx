@@ -17,13 +17,13 @@ const SERVICES: Svc[] = [
   { icon: ClipboardCheck, title: "Free Submission-Readiness Assessment", price: "Free", desc: "Comparing your available materials with the agent or publisher requirements you supply.", benefits: ["See what is ready, partial or missing", "Explanations and recommended next steps", "Results shared privately in your portal"], process: ["Create a free account", "Submit book details, guidelines and materials", "Receive your results in the portal"], cta: { label: "Request Your Free Assessment", to: "/free-assessment" } },
   { icon: Search, title: "Literary-Agent Research", price: "Paid · quoted individually", desc: "A paid research service identifying potentially suitable agents based on your book and publicly available submission information.", benefits: ["A researched shortlist with official links", "Notes on interests and submission policies", "Saves research time"], process: ["Submit a research request", "Receive a quotation", "Research delivered to your portal"], cta: { label: "Explore Agent Research", to: "/agent-research" } },
   { icon: FileText, title: "Query Letter and Synopsis Support", price: "Quote on request", desc: "Support with preparing professional submission materials, subject to the agreed scope.", benefits: ["Clearer, more professional materials", "Aligned with the guidelines you are targeting"], process: ["Share your drafts and target guidelines", "Agree scope and quotation", "Receive feedback or revised drafts"], cta: { label: "Request a quotation", to: "/contact" } },
-  { icon: Users, title: "Independent Specialist Introductions", price: "Free introduction", desc: "Free introductions to independent professionals who may help with specific author needs.", benefits: ["Matched to the task you need", "No obligation — you can decline", "Specialists set their own fees"], process: ["Tell us what you need", "We identify a suitable specialist", "You arrange any work directly"], cta: { label: "Explore Specialist Support", to: "/specialist-support" } },
+  { icon: Users, title: "Independent Specialist Introductions", price: "Free introduction", desc: "Free introductions to independent professionals who may help with specific author needs.", benefits: ["Matched to the task you need", "No obligation. You can decline", "Specialists set their own fees"], process: ["Tell us what you need", "We identify a suitable specialist", "You arrange any work directly"], cta: { label: "Explore Specialist Support", to: "/specialist-support" } },
 ];
 
 function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Author services" title="Practical Support for Every Publishing Step" description="From understanding your options to preparing materials and researching agents — choose the support that fits where your book is now." image={discussionImg} />
+      <PageHero eyebrow="Author services" title="Practical Support for Every Publishing Step" description="From understanding your options to preparing materials and researching agents, choose the support that fits where your book is now." image={discussionImg} />
       <Section>
         <SectionHeading eyebrow="Publishing support" title="Our Core Services" intro="Where a price is not shown, we provide an individual quotation based on your project's scope." />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -38,7 +38,7 @@ function ServicesPage() {
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
                   <p className="eyebrow">Benefits</p>
-                  <ul className="mt-2 space-y-1.5 text-sm">{s.benefits.map((b) => <li key={b}>— {b}</li>)}</ul>
+                  <ul className="mt-2 space-y-1.5 text-sm">{s.benefits.map((b) => <li key={b}>• {b}</li>)}</ul>
                 </div>
                 <div>
                   <p className="eyebrow">Process</p>

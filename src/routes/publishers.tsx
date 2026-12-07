@@ -19,7 +19,7 @@ function PublishersPage() {
   const { data: publishers } = useSuspenseQuery(publishersQuery);
   return (
     <>
-      <PageHero eyebrow="Publishers" title="Discover the Role of Publishers" description="From acquisition to bookshop shelf — a clear explanation of how traditional publishing works and what it means for authors." image={printingImg} />
+      <PageHero eyebrow="Publishers" title="Discover the Role of Publishers" description="From acquisition to bookshop shelf, a clear explanation of how traditional publishing works and what it means for authors." image={printingImg} />
 
       <Section>
         <SplitFeature image={shelvesImg} imageAlt="Shelves of uniform hardcover books in a publishing archive">
@@ -30,7 +30,7 @@ function PublishersPage() {
               sales and marketing. In return, the publisher pays the author an advance and royalties as set out in the contract.
             </p>
             <p>
-              Large publishing groups are often organised into imprints — smaller publishing units with their own editorial focus and
+              Large publishing groups are often organised into imprints, smaller publishing units with their own editorial focus and
               identity. Independent and small presses operate in a similar way at a smaller scale.
             </p>
           </div>
@@ -42,7 +42,7 @@ function PublishersPage() {
         <div className="mt-12">
           <TopicGrid
             items={[
-              { title: "Acquisition", body: "An editor who wants a book usually presents it internally — often to editorial, sales and marketing colleagues — before an offer is made." },
+              { title: "Acquisition", body: "An editor who wants a book usually presents it internally, often to editorial, sales and marketing colleagues, before an offer is made." },
               { title: "Submission requirements", body: "Many larger publishers accept submissions mainly through literary agents. Some imprints and smaller presses accept unagented submissions during set windows." },
               { title: "Advances and royalties", body: "The advance is paid against future royalties. Royalties are a percentage of sales income and vary by format and territory." },
               { title: "Publishing contracts", body: "Contracts cover rights granted, territories, formats, payments, delivery, approvals, termination and reversion. Seek qualified advice before signing." },
@@ -119,7 +119,7 @@ function PublishersPage() {
       <Section>
         <SplitFeature reverse image={bookshopImg} imageAlt="An independent bookshop interior with tall shelves">
           <SectionHeading eyebrow="Keep learning" title="Traditional Publishing Resources" intro="Read our guides on what happens after an offer, advances and royalties, and the roles inside a publishing house." />
-          <Notice className="mt-6">General information only — not legal or financial advice. For contract questions, consult a qualified professional.</Notice>
+          <Notice className="mt-6">General information only, not legal or financial advice. For contract questions, consult a qualified professional.</Notice>
           <Button asChild variant="navy" size="lg" className="mt-8"><Link to="/resources/$category" params={{ category: "traditional-publishing" }}>Read the guides</Link></Button>
         </SplitFeature>
       </Section>

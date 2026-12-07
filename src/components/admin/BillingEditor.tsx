@@ -24,7 +24,7 @@ export function BillingRows({ bills }: { bills: Bill[] }) {
     <ul className="divide-y divide-border">
       {bills.map((b) => (
         <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-          <div><p className="font-semibold text-navy"><span className="capitalize">{b.kind}</span> {b.reference ? `#${b.reference}` : ""} · {b.title}</p><p className="text-xs text-muted-foreground">{b.amount != null ? `${b.currency} ${b.amount}` : "—"} · {formatDate(b.created_at)}</p></div>
+          <div><p className="font-semibold text-navy"><span className="capitalize">{b.kind}</span> {b.reference ? `#${b.reference}` : ""} · {b.title}</p><p className="text-xs text-muted-foreground">{b.amount != null ? `${b.currency} ${b.amount}` : "Not provided"} · {formatDate(b.created_at)}</p></div>
           <div className="flex items-center gap-2"><StatusBadge status={b.status} /><div className="w-32"><SelectField id={`bs-${b.id}`} value={b.status} onChange={(v) => setStatus(b.id, v)} options={BILL_STATUSES} /></div></div>
         </li>
       ))}

@@ -30,8 +30,8 @@ function ClientsList() {
             <tbody className="divide-y divide-border">
               {rows.map((p) => (
                 <tr key={p.id} className="hover:bg-ivory">
-                  <td className="py-3 pr-3"><Link to="/admin/clients/$id" params={{ id: p.id }} className="font-semibold text-navy hover:underline">{p.full_name || "—"}</Link></td>
-                  <td className="py-3 pr-3">{p.email}</td><td className="py-3 pr-3">{p.country ?? "—"}</td><td className="py-3 pr-3">{formatDate(p.created_at)}</td><td className="py-3"><StatusBadge status={p.client_status} /></td>
+                  <td className="py-3 pr-3"><Link to="/admin/clients/$id" params={{ id: p.id }} className="font-semibold text-navy hover:underline">{p.full_name || "Not provided"}</Link></td>
+                  <td className="py-3 pr-3">{p.email}</td><td className="py-3 pr-3">{p.country ?? "Not provided"}</td><td className="py-3 pr-3">{formatDate(p.created_at)}</td><td className="py-3"><StatusBadge status={p.client_status} /></td>
                 </tr>
               ))}
             </tbody>

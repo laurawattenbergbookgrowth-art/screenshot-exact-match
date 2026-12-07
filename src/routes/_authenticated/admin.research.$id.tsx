@@ -41,7 +41,7 @@ function ResearchDetail() {
     setStatus(q.data.r.status);
     setDeliverable(q.data.r.deliverable_summary ?? "");
     setAgents(q.data.agents.map((a) => ({ id: a.id, agent_name: a.agent_name, agency: a.agency ?? "", website_url: a.website_url ?? "", guidelines_url: a.guidelines_url ?? "", fit_notes: a.fit_notes ?? "" })));
-    setQuote((p) => ({ ...p, title: p.title || `Literary-agent research — ${q.data!.r!.book_title}` }));
+    setQuote((p) => ({ ...p, title: p.title || `Literary-agent research | ${q.data!.r!.book_title}` }));
   }, [q.data]);
 
   async function save() {

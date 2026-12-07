@@ -17,10 +17,12 @@ import { RESOURCE_CATEGORIES } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Bravonic Coreteam — Publishing Opportunities & Submission Readiness for Authors" },
+      { title: "Bravonic Coreteam | Publishing Opportunities & Submission Readiness for Authors" },
       { name: "description", content: "Understand literary agents and publishers, request a free submission-readiness assessment and explore literary-agent research for your book." },
-      { property: "og:title", content: "Bravonic Coreteam — Your Book Has Potential" },
+      { property: "og:title", content: "Bravonic Coreteam | Your Book Has Potential" },
       { property: "og:description", content: "Publishing guidance, free submission-readiness assessments and literary-agent research for authors." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: ({ context }) =>
@@ -98,7 +100,7 @@ function HomePage() {
             intro={
               <>
                 <p>
-                  Publishing can be complicated — particularly when you are exploring literary agents, traditional publishers and the
+                  Publishing can be complicated, particularly when you are exploring literary agents, traditional publishers and the
                   professional submission requirements each of them sets.
                 </p>
                 <p className="mt-4">
@@ -136,7 +138,7 @@ function HomePage() {
               "Each agent publishes their own submission guidelines and genre interests",
               "A query letter, synopsis and sample pages are commonly requested",
               "Following the stated requirements exactly is the first professional test",
-              "Preparation — a finished, revised manuscript — comes before approaching agents",
+              "A finished, revised manuscript comes before approaching agents",
             ]}
           />
           <Button asChild variant="navy" size="lg" className="mt-8">
@@ -152,7 +154,7 @@ function HomePage() {
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {[
               ["Contracts", "Set out the rights licensed, payments, delivery dates and obligations of both sides."],
-              ["Advances & royalties", "An advance is paid against future royalties — a percentage of sales income."],
+              ["Advances & royalties", "An advance is paid against future royalties, a percentage of sales income."],
               ["Distribution", "Publishers supply bookshops, libraries and online retailers through sales channels."],
               ["Marketing & publicity", "Campaigns, review copies and media outreach help readers find the book."],
               ["Rights & licensing", "Translation, audio and other rights may be licensed to third parties."],
@@ -238,7 +240,7 @@ function HomePage() {
           <div className="mt-6 space-y-4 text-[0.98rem] leading-relaxed text-muted-foreground">
             <p>
               After your assessment you choose what happens next. You may improve your materials independently, or request a free
-              introduction to an independent specialist whose skills match the task — editing, query letters, synopses, formatting and more.
+              introduction to an independent specialist whose skills match the task, including editing, query letters, synopses, formatting and more.
             </p>
             <p>
               The introduction is free. Any professional work, including fees and scope, is arranged directly between you and the
@@ -264,7 +266,7 @@ function HomePage() {
             ))}
           </div>
           <Notice className="mt-6">
-            Literary-agent research is a separate paid Bravonic service, quoted individually. Payment is for our research — it is never a
+            Literary-agent research is a separate paid Bravonic service, quoted individually. Payment is for our research. It is never a
             payment to an agent or for access to representation.
           </Notice>
           <Button asChild variant="navy" size="lg" className="mt-8">

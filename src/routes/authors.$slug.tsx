@@ -16,7 +16,7 @@ export const Route = createFileRoute("/authors/$slug")({
   },
   head: ({ loaderData }) =>
     loaderData
-      ? seo(`${loaderData.name} — ${loaderData.book}: Publishing Details`, `The author, literary agent and publisher behind ${loaderData.book} by ${loaderData.name}, from verified public information.`, loaderData.cover ?? undefined)
+      ? seo(`${loaderData.name} | ${loaderData.book}: Publishing Details`, `The author, literary agent and publisher behind ${loaderData.book} by ${loaderData.name}, from verified public information.`, loaderData.cover ?? undefined)
       : { meta: [{ title: "Profile unavailable | Bravonic Coreteam" }, { name: "robots", content: "noindex" }] },
   component: AuthorProfile,
 });

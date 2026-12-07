@@ -54,7 +54,7 @@ function SettingsPage() {
         <Panel title="Contact information">
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Public contact email" htmlFor="ce"><Input id="ce" type="email" value={f.contact_email} onChange={(e) => setF({ ...f, contact_email: e.target.value })} /></Field>
-            <Field label="Contact note" htmlFor="cn" hint="E.g. typical response times — only if accurate."><Input id="cn" value={f.contact_note} onChange={(e) => setF({ ...f, contact_note: e.target.value })} /></Field>
+            <Field label="Contact note" htmlFor="cn" hint="E.g. typical response times, only if accurate."><Input id="cn" value={f.contact_note} onChange={(e) => setF({ ...f, contact_note: e.target.value })} /></Field>
           </div>
         </Panel>
         <Panel title="Social media links">

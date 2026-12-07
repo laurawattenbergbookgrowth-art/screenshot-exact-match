@@ -19,7 +19,7 @@ function AdminBilling() {
   return (
     <>
       <PageTitle title="Quotes & invoices" description="All quotations and invoices. Create new ones from a client's record or a research request." />
-      <Notice className="mb-6">Drafts are hidden from clients. Online payment collection is not connected — record payments by updating the status.</Notice>
+      <Notice className="mb-6">Drafts are hidden from clients. Online payment collection is not connected. Record payments by updating the status.</Notice>
       <Panel>{q.isLoading ? <Loading /> : q.error ? <ErrorNote /> : <BillingRows bills={q.data ?? []} />}</Panel>
     </>
   );

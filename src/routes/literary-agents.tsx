@@ -38,7 +38,7 @@ function LiteraryAgentsPage() {
               submission, approach editors they believe will be interested, and negotiate the terms of any offer.
             </p>
             <p>
-              Agents often stay involved throughout a book's life — reviewing royalty statements, managing subsidiary rights such as
+              Agents often stay involved throughout a book's life, reviewing royalty statements, managing subsidiary rights such as
               translation or audio, and advising on an author's longer-term career.
             </p>
             <p>
@@ -56,12 +56,12 @@ function LiteraryAgentsPage() {
             items={[
               { title: "How agents work with authors", body: "Once an agent offers representation, you usually sign an agency agreement. The agent may suggest revisions before submitting to publishers, then manage the submission and negotiation." },
               { title: "What agents look for", body: "A compelling, well-written book that fits their list and market, a clear pitch, and an author who has followed their guidelines and presents professionally." },
-              { title: "Researching literary agents", body: "Start with agency websites, agent wish lists and interviews. Note each agent's genres, recent deals and current submission status — some close to queries periodically." },
+              { title: "Researching literary agents", body: "Start with agency websites, agent wish lists and interviews. Note each agent's genres, recent deals and current submission status; some close to queries periodically." },
               { title: "Agent interests and genres", body: "Agents specialise. Sending a thriller to an agent who represents only picture books wastes both your time. Match your book to their stated interests." },
               { title: "Submission guidelines", body: "Every agency sets its own requirements. Follow them exactly: what to send, how to send it, and how they respond." },
-              { title: "Query letters", body: "A one-page letter introducing your book — title, genre, word count, a short pitch of the story and stakes, and a brief bio." },
+              { title: "Query letters", body: "A one-page letter introducing your book: title, genre, word count, a short pitch of the story and stakes, and a brief bio." },
               { title: "Book synopses", body: "A concise summary of the whole story, including the ending, written in present tense. Length requirements vary by agent." },
-              { title: "Manuscript samples", body: "Usually the opening pages or chapters, formatted cleanly. Send exactly what is requested — not more, not a different chapter." },
+              { title: "Manuscript samples", body: "Usually the opening pages or chapters, formatted cleanly. Send exactly what is requested, not more, not a different chapter." },
               { title: "Common submission mistakes", body: "Querying before the manuscript is finished, ignoring guidelines, generic greetings, wrong genre, excessive length or attaching files when asked not to." },
             ]}
           />

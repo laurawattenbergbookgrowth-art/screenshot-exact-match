@@ -152,7 +152,7 @@ export function CrudManager({ cfg }: { cfg: CrudConfig }) {
                   <tr key={String(r[idField])} className="hover:bg-ivory">
                     {cfg.listColumns.map((c) => (
                       <td key={c.name} className="max-w-xs truncate py-3 pr-4">
-                        {c.badge ? <StatusBadge status={String(r[c.name] ?? "")} /> : c.bool ? (r[c.name] ? "Yes" : "No") : String(r[c.name] ?? "—")}
+                        {c.badge ? <StatusBadge status={String(r[c.name] ?? "")} /> : c.bool ? (r[c.name] ? "Yes" : "No") : String(r[c.name] ?? "Not provided")}
                       </td>
                     ))}
                     <td className="whitespace-nowrap py-3 text-right">
