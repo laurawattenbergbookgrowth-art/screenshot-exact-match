@@ -22,6 +22,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           image_url?: string | null
@@ -54,6 +55,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           byline?: string
@@ -122,6 +124,7 @@ export type Database = {
           website: string | null
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           book_description?: string | null
           book_id?: string | null
@@ -198,6 +201,7 @@ export type Database = {
           sort_order: number
           status: Database["public"]["Enums"]["result_status"]
         }
+        ComputedFields: never
         Insert: {
           assessment_id: string
           created_at?: string
@@ -238,6 +242,7 @@ export type Database = {
           id: string
           note: string
         }
+        ComputedFields: never
         Insert: {
           assessment_id: string
           author_id?: string | null
@@ -274,6 +279,7 @@ export type Database = {
           status: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -314,6 +320,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number | null
           created_at?: string
@@ -368,6 +375,7 @@ export type Database = {
           user_id: string
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           created_at?: string
@@ -412,6 +420,7 @@ export type Database = {
           permission_confirmed: boolean
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           book_title?: string | null
           bravonic_role?: string | null
@@ -455,6 +464,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -488,6 +498,7 @@ export type Database = {
           storage_path: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           assessment_id?: string | null
           created_at?: string
@@ -535,6 +546,7 @@ export type Database = {
           title: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           author_slug: string
           book_url?: string | null
@@ -596,13 +608,14 @@ export type Database = {
           is_published: boolean
           isbn13: string | null
           publisher: string | null
-          reference_links: Json
+          reference_links: NonNullable<Json>
           slug: string
           sort_order: number
           updated_at: string
           verification_notes: string | null
           verification_status: Database["public"]["Enums"]["verification_status"]
         }
+        ComputedFields: never
         Insert: {
           agency?: string | null
           agent_name?: string | null
@@ -621,7 +634,7 @@ export type Database = {
           is_published?: boolean
           isbn13?: string | null
           publisher?: string | null
-          reference_links?: Json
+          reference_links?: NonNullable<Json>
           slug: string
           sort_order?: number
           updated_at?: string
@@ -646,7 +659,7 @@ export type Database = {
           is_published?: boolean
           isbn13?: string | null
           publisher?: string | null
-          reference_links?: Json
+          reference_links?: NonNullable<Json>
           slug?: string
           sort_order?: number
           updated_at?: string
@@ -671,6 +684,7 @@ export type Database = {
           verification_status: Database["public"]["Enums"]["verification_status"]
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           agency?: string | null
           created_at?: string
@@ -713,6 +727,7 @@ export type Database = {
           sender_id: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           client_id: string
@@ -743,6 +758,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -776,6 +792,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content?: string | null
@@ -814,6 +831,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           client_status?: string
@@ -853,6 +871,7 @@ export type Database = {
           verification_status: Database["public"]["Enums"]["verification_status"]
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -895,6 +914,7 @@ export type Database = {
           sort_order: number
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           agency?: string | null
           agent_name: string
@@ -944,6 +964,7 @@ export type Database = {
           user_id: string
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           book_title: string
           category?: string | null
@@ -985,16 +1006,17 @@ export type Database = {
           hero_description: string | null
           hero_headline: string | null
           id: number
-          social_links: Json
+          social_links: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           contact_email?: string | null
           contact_note?: string | null
           hero_description?: string | null
           hero_headline?: string | null
           id?: number
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -1003,7 +1025,7 @@ export type Database = {
           hero_description?: string | null
           hero_headline?: string | null
           id?: number
-          social_links?: Json
+          social_links?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -1016,6 +1038,7 @@ export type Database = {
           name: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           description?: string | null
           id?: string
@@ -1046,6 +1069,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           book_title?: string | null
           communication_log?: string | null
@@ -1087,6 +1111,7 @@ export type Database = {
           sort_order: number
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -1125,6 +1150,7 @@ export type Database = {
           quote: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           context?: string | null
           created_at?: string
@@ -1156,6 +1182,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
