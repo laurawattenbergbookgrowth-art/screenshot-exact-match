@@ -36,6 +36,13 @@
       "when": 1794738787484,
       "tag": "0004_testimonial_samples",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796651640847,
+      "tag": "0005_restrict_public_settings_and_site_media_reads",
+      "breakpoints": true
     }
   ]
 }

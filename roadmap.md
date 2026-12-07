@@ -12,3 +12,4 @@
 - [ ] Blocked: admin account must be created by the owner (sign up with bravoniccoreteam@proton.me)
 
 - [x] Load user-supplied 50 review examples as hidden layout samples (not public; no real authors)
+- [x] Restrict public settings and private site image reads for the two selected security findings

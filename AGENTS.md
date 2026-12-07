@@ -35,6 +35,7 @@ use the editor.
 - Admin access is the `admin` row in `user_roles`, granted by an auth trigger for the configured owner email on confirmation; `admin.tsx` re-checks `has_role` in `beforeLoad`. Why: roles never live on profiles or client state.
 - Simple admin-managed tables use the config-driven `CrudManager` (`src/components/admin/configs.ts`); add a config instead of a new bespoke page. Why: one consistent CMS surface.
 - Author files go to the private `author-documents` bucket at `<user_id>/<assessment_id|general>/...`; public site images go to the private `site-media` bucket and are stored as long-lived signed URLs (public buckets are blocked in this workspace).
+- Public settings reads are limited to configuration row 1; site-media reads and signed-link creation require an admin, while visitors use approved signed links. Why: public pages work without exposing other settings or the private image inventory.
 - Featured authors, agents and publishers are public only when `verification_status = 'verified'` AND `is_published`; logic mirrored in `src/lib/visibility.ts` with tests.
 - Client notifications are created by database triggers on status/message/billing changes, not by app code. Why: every admin change notifies consistently.
 - Extra titles for featured authors live in `featured_author_books` (keyed by `author_slug`); RLS shows them only when the parent author is verified AND published, and covers are stored as Lovable asset URLs, not hotlinked. Why: one visibility gate and fast, reliable covers.
