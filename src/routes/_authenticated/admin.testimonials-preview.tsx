@@ -3,10 +3,11 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { Quote } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { PageTitle } from "@/components/portal/ui";
+import { withDataFallback } from "@/lib/data-fallback";
 
 const sampleTestimonialsQuery = queryOptions({
   queryKey: ["admin", "testimonials", "samples"],
-  queryFn: async () => {
+  queryFn: () => withDataFallback(async () => {
     const { data, error } = await supabase
       .from("testimonials")
       .select("id, name, context, quote")
@@ -14,7 +15,7 @@ const sampleTestimonialsQuery = queryOptions({
       .order("sort_order");
     if (error) throw error;
     return data ?? [];
-  },
+  }, []),
 });
 
 export const Route = createFileRoute("/_authenticated/admin/testimonials-preview")({
