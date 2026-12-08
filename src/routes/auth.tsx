@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Field } from "@/components/site/form";
 import { useAuth } from "@/hooks/use-auth";
 import { seo } from "@/lib/seo";
+import { signupRedirect } from "@/lib/auth-options";
 import "@lovable.dev/cloud-auth-js/styles.css";
 
 const searchSchema = z.object({
@@ -80,7 +81,7 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: `${window.location.origin}${target}`, data: { full_name: name.trim() } },
+          options: { emailRedirectTo: signupRedirect(window.location.origin), data: { full_name: name.trim() } },
         });
         if (error) throw error;
         if (!data.session) setSent("Check your inbox to confirm your email address, then sign in to continue.");
@@ -96,7 +97,7 @@ function AuthPage() {
     }
   }
 
-  async function oauth(provider: "google" | "lovable") {
+  async function oauth(provider: "google") {
     const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin + "/auth" });
     if (result.error) toast.error("Sign-in could not be completed. Please try again.");
   }
@@ -124,10 +125,9 @@ function AuthPage() {
             <>
               {mode !== "forgot" && (
                 <div className="mt-8 space-y-3">
-                  <button type="button" onClick={() => oauth("google")} className="google-button h-11 w-full rounded-sm">
+                  <Button type="button" variant="outline" onClick={() => oauth("google")} className="h-11 w-full rounded-sm">
                     <GoogleG /> Continue with Google
-                  </button>
-                  <button type="button" className="lovable-auth-button w-full" onClick={() => oauth("lovable")}>Continue with Lovable</button>
+                  </Button>
                   <div className="flex items-center gap-3 py-2 text-xs uppercase tracking-widest text-muted-foreground">
                     <span className="h-px flex-1 bg-border" /> or with email <span className="h-px flex-1 bg-border" />
                   </div>

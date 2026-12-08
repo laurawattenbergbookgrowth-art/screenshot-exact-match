@@ -9,6 +9,11 @@ import insightsImg from "@/assets/category-insights.jpg";
 
 export const SITE_NAME = "Bravonic Coreteam";
 export const SITE_TAGLINE = "Helping Authors Navigate Publishing Opportunities";
+export const CONTACT_EMAIL = "info@bravoniccoreteam.site";
+export const SOCIAL_LINKS = [
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/asifa-salam-b753b8430/" },
+  { label: "TikTok", url: "https://www.tiktok.com/@bravonicoreteam" },
+];
 
 export type NavChild = { label: string; to: string; description?: string };
 export type NavItem = { label: string; to: string; children?: NavChild[] };

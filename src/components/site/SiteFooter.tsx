@@ -1,12 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { LEGAL_PAGES, RESOURCE_CATEGORIES } from "@/lib/site";
+import { CONTACT_EMAIL, LEGAL_PAGES, RESOURCE_CATEGORIES, SOCIAL_LINKS } from "@/lib/site";
 import { Logo } from "./Logo";
 import { siteSettingsQuery } from "@/lib/queries";
 
 export function SiteFooter() {
   const { data: settings } = useQuery(siteSettingsQuery);
-  const socials = (settings?.social_links as { label: string; url: string }[] | null) ?? [];
+  const configuredSocials = (settings?.social_links as { label: string; url: string }[] | null) ?? [];
+  const socials = configuredSocials.length ? configuredSocials : SOCIAL_LINKS;
+  const contactEmail = settings?.contact_email || CONTACT_EMAIL;
   return (
     <footer className="bg-navy-deep text-navy-foreground">
       <div className="container-editorial grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -16,9 +18,9 @@ export function SiteFooter() {
             Bravonic Coreteam helps authors understand publishing opportunities, assess their submission readiness and explore
             suitable pathways. We are an author-support service, not a literary agency or publisher.
           </p>
-          {settings?.contact_email && (
-            <a href={`mailto:${settings.contact_email}`} className="mt-4 inline-block text-sm text-gold hover:underline">
-              {settings.contact_email}
+          {contactEmail && (
+            <a href={`mailto:${contactEmail}`} className="mt-4 inline-block break-all text-sm text-gold hover:underline">
+              {contactEmail}
             </a>
           )}
           {socials.length > 0 && (

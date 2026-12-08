@@ -13,6 +13,7 @@ import { Field, SelectField } from "@/components/site/form";
 import { PageHero, Section } from "@/components/site/blocks";
 import { siteSettingsQuery } from "@/lib/queries";
 import { seo } from "@/lib/seo";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => seo("Contact Bravonic Coreteam", "Send an enquiry about assessments, literary-agent research, specialist introductions, Amazon KDP support or quotations."),
@@ -31,7 +32,9 @@ const schema = z.object({
 
 function ContactPage() {
   const { data: settings } = useSuspenseQuery(siteSettingsQuery);
-  const socials = (settings?.social_links as { label: string; url: string }[] | null) ?? [];
+  const configuredSocials = (settings?.social_links as { label: string; url: string }[] | null) ?? [];
+  const socials = configuredSocials.length ? configuredSocials : SOCIAL_LINKS;
+  const contactEmail = settings?.contact_email || CONTACT_EMAIL;
   const [f, setF] = useState({ full_name: "", email: "", enquiry_type: "", subject: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -62,8 +65,8 @@ function ContactPage() {
           <aside className="space-y-6">
             <div className="border border-border bg-secondary p-7">
               <h2 className="text-3xl text-navy">Contact details</h2>
-              {settings?.contact_email ? (
-                <a href={`mailto:${settings.contact_email}`} className="mt-4 flex items-center gap-2 text-navy underline"><Mail className="size-4 text-gold" /> {settings.contact_email}</a>
+              {contactEmail ? (
+                <a href={`mailto:${contactEmail}`} className="mt-4 flex items-center gap-2 break-all text-navy underline"><Mail className="size-4 shrink-0 text-gold" /> {contactEmail}</a>
               ) : (
                 <p className="mt-4 text-sm text-muted-foreground">Please use the form. Every enquiry is received by the Bravonic team.</p>
               )}
