@@ -41,3 +41,5 @@ use the editor.
 - Extra titles for featured authors live in `featured_author_books` (keyed by `author_slug`); RLS shows them only when the parent author is verified AND published, and covers are stored as Lovable asset URLs, not hotlinked. Why: one visibility gate and fast, reliable covers.
 - Layout-preview testimonials use `testimonials.is_sample`; a check constraint and the public RLS policy keep samples unpublishable, and they render only at `/admin/testimonials-preview`. Why: preview the design without fake reviews reaching visitors.
 - Signup confirmation returns to the public auth page; the saved same-origin destination is used after session hydration. Why: protected routes cannot receive the initial email confirmation safely.
+- Public server reads resolve runtime public credentials with build-time public fallbacks, never privileged keys. Why: external hosting may not inject Lovable's runtime configuration.
+- Public content DTOs and the shared logo resolve Lovable asset paths against the published Lovable origin. Why: external hosts do not serve the Lovable asset endpoint.

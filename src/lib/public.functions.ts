@@ -1,11 +1,16 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { withDataFallback } from "@/lib/data-fallback";
+import { withDataFallback as readWithFallback } from "@/lib/data-fallback";
+import { publicDatabaseConfig } from "@/lib/public-config";
+import { publicAssetUrls } from "@/lib/asset-url";
+
+function withDataFallback<T>(read: () => Promise<T>, fallback: T) {
+  return readWithFallback(async () => publicAssetUrls(await read()), fallback);
+}
 
 function publicDb() {
-  const url = process.env["SUPABASE_URL"]!;
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+  const { url, key } = publicDatabaseConfig(process.env, import.meta.env);
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, storage: undefined },
     global: {

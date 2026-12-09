@@ -21,3 +21,8 @@
 - [x] Verify a newly created test author can access the private portal
 - [ ] Signup confirmation delivery: needs a working receiving email address for an end-to-end check
 - [ ] Author signup owner emails: blocked until sender domain is verified and info@bravoniccoreteam.site has a receiving mail server
+
+- [x] Diagnose custom-domain deployment: Vercel-hosted site has empty public reads and missing Lovable asset paths; Lovable deployment works
+- [x] Add public-only connection fallbacks and absolute asset links for external hosting; test all 45 book covers and logo
+- [x] Verify seven public pages on Lovable deployment and six pages at desktop/mobile sizes with no runtime errors
+- [ ] Custom-domain rollout blocked: requires redeploying the Vercel site with latest source or connecting bravoniccoreteam.site to this Lovable project
