@@ -26,3 +26,6 @@
 - [x] Add public-only connection fallbacks and absolute asset links for external hosting; test all 45 book covers and logo
 - [x] Verify seven public pages on Lovable deployment and six pages at desktop/mobile sizes with no runtime errors
 - [ ] Custom-domain rollout blocked: requires redeploying the Vercel site with latest source or connecting bravoniccoreteam.site to this Lovable project
+- [ ] User confirmed Vercel hosting: inspect deployment integration and configure supported output; deploy only if Vercel access is available
+- [x] Configure Vercel server-function output and document external auth redirects and public connection settings
+- [ ] Vercel deployment blocked: no Vercel connection or deployment credential is available; existing Vercel project must redeploy the latest repository revision

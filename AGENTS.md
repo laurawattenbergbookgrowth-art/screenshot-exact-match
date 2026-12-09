@@ -43,3 +43,4 @@ use the editor.
 - Signup confirmation returns to the public auth page; the saved same-origin destination is used after session hydration. Why: protected routes cannot receive the initial email confirmation safely.
 - Public server reads resolve runtime public credentials with build-time public fallbacks, never privileged keys. Why: external hosting may not inject Lovable's runtime configuration.
 - Public content DTOs and the shared logo resolve Lovable asset paths against the published Lovable origin. Why: external hosts do not serve the Lovable asset endpoint.
+- Vercel builds select Nitro's Vercel preset using the host's VERCEL flag and serve `.vercel/output`; Lovable keeps its managed target. Why: both static assets and server functions are required for every public page.

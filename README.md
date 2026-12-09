@@ -22,3 +22,17 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Vercel deployment
+
+The Vercel build uses Nitro's `vercel` preset and produces `.vercel/output`, including server functions, not just static files. Lovable builds keep their managed preset.
+
+Connect this repository to the existing Vercel project and redeploy the latest commit. The root `vercel.json` supplies the install/build/output settings. Remove any old dashboard override that serves only `dist` or another static directory.
+
+Public reads use `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` at runtime when configured, with `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` build-time public fallbacks. Never configure privileged keys for public reads. The generated browser auth client also needs the two `VITE_` public values when the project is built externally.
+
+Uploaded images resolve through the published Lovable asset host so Vercel does not need to implement `/__l5e/assets-v1/`.
+
+For sign-in on the external domain, add `https://bravoniccoreteam.site/**` and `https://www.bravoniccoreteam.site/**` under Lovable's More → Users → Auth settings → Advanced → Redirect URLs. These external addresses are not automatically registered by Lovable publishing.
+
+Publishing inside Lovable updates only the Lovable deployment. It does not deploy or reconfigure the separately hosted Vercel project.
