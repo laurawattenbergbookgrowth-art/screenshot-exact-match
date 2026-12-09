@@ -15,7 +15,9 @@
 - [x] Restrict public settings and private site image reads for the two selected security findings
 - [x] Publish six supplied team portraits with approved roles, led by founder Abdulsalam, and verify the Team page
 
-- [ ] Restore and verify existing book displays without the removed disclaimer
-- [ ] Add supplied brand email, LinkedIn and TikTok
-- [ ] Verify author signup and remove Continue with Lovable
-- [ ] Author signup owner emails: blocked until sender domain is verified
+- [x] Verify existing 15 author profiles and 30 extra books with loaded covers, without the removed disclaimer
+- [x] Add supplied brand email, LinkedIn and TikTok
+- [x] Keep author names, enable email signup, correct the confirmation return page and remove Continue with Lovable
+- [x] Verify a newly created test author can access the private portal
+- [ ] Signup confirmation delivery: needs a working receiving email address for an end-to-end check
+- [ ] Author signup owner emails: blocked until sender domain is verified and info@bravoniccoreteam.site has a receiving mail server
