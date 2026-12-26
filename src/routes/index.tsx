@@ -16,6 +16,10 @@ import { RESOURCE_CATEGORIES } from "@/lib/site";
 import { AuthorCollaborations } from "@/components/site/AuthorCollaborations";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { collaboration?: string; allAuthors?: boolean } => ({
+    ...(typeof search["collaboration"] === "string" ? { collaboration: search["collaboration"] } : {}),
+    ...(search["allAuthors"] === true ? { allAuthors: true } : {}),
+  }),
   head: () => ({
     meta: [
       { title: "Bravonic Coreteam | Publishing Opportunities & Submission Readiness for Authors" },

@@ -32,6 +32,7 @@
 
 - [x] Add homepage Author Collaborations section and one anchor navigation item without changing existing pages
 - [x] Verify navigation and inquiry button on desktop and mobile
-- [ ] Author collaboration cards: waiting for documented contributions, permissions, approved images and verified book links
+- [x] Publish the 20 supplied author names after the owner confirmed client relationships and publication permission
 
-- [ ] Collaboration categories, expandable cards and per-author details: waiting for verified collaboration records and approved images
+- [x] Add collaboration category filters and View All Authors expansion
+- [ ] Collaboration portraits, book details and specific outcomes: waiting for approved images and verified public information; private supporting records remain confidential
