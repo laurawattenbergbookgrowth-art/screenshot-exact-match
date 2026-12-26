@@ -29,3 +29,9 @@
 - [ ] User confirmed Vercel hosting: inspect deployment integration and configure supported output; deploy only if Vercel access is available
 - [x] Configure Vercel server-function output and document external auth redirects and public connection settings
 - [ ] Vercel deployment blocked: no Vercel connection or deployment credential is available; existing Vercel project must redeploy the latest repository revision
+
+- [x] Add homepage Author Collaborations section and one anchor navigation item without changing existing pages
+- [x] Verify navigation and inquiry button on desktop and mobile
+- [ ] Author collaboration cards: waiting for documented contributions, permissions, approved images and verified book links
+
+- [ ] Collaboration categories, expandable cards and per-author details: waiting for verified collaboration records and approved images

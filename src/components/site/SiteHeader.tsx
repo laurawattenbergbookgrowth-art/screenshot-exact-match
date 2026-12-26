@@ -84,6 +84,7 @@ export function SiteHeader() {
                     )}
                   </div>
                 ))}
+                <Link to="/" hash="author-collaborations" onClick={() => setOpen(false)} className="border-b border-navy-foreground/10 py-3 font-display text-xl hover:text-gold">Author Collaborations</Link>
                 <div className="mt-6 flex flex-col gap-5">
                   <AccountLinks onNavigate={() => setOpen(false)} />
                   <Button asChild variant="gold" size="lg" className="whitespace-normal">
@@ -96,7 +97,7 @@ export function SiteHeader() {
         </div>
       </div>
       <nav className="hidden border-b border-border bg-background/95 backdrop-blur lg:block" aria-label="Main">
-        <ul className="container-editorial flex items-center justify-between">
+        <ul className="container-editorial flex flex-wrap items-center justify-between gap-x-3">
           {NAV.map((item) => (
             <li key={item.label} className="group relative">
               <Link
@@ -122,6 +123,9 @@ export function SiteHeader() {
               )}
             </li>
           ))}
+          <li>
+            <Link to="/" hash="author-collaborations" className="block py-4 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-foreground/75 hover:text-navy">Author Collaborations</Link>
+          </li>
         </ul>
       </nav>
     </header>

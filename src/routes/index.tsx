@@ -13,6 +13,7 @@ import { CheckList, CtaBand, EmptyState, Notice, PublishingPathway, Section, Sec
 import { BookCover, FeaturedAuthorCard } from "@/components/site/FeaturedAuthorCard";
 import { featuredAuthorsQuery, featuredBooksQuery, siteSettingsQuery } from "@/lib/queries";
 import { RESOURCE_CATEGORIES } from "@/lib/site";
+import { AuthorCollaborations } from "@/components/site/AuthorCollaborations";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -315,6 +316,8 @@ function HomePage() {
           <Link to="/authors">View all publishing journeys <ArrowRight /></Link>
         </Button>
       </Section>
+
+      <AuthorCollaborations />
 
       {/* RESOURCES */}
       <Section tone="cream">
