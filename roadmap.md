@@ -36,3 +36,5 @@
 
 - [x] Add collaboration category filters and View All Authors expansion
 - [ ] Collaboration portraits, book details and specific outcomes: waiting for approved images and verified public information; private supporting records remain confidential
+
+- [ ] Add verified clickable book titles and View Book links to all 20 collaboration cards; verify desktop and mobile

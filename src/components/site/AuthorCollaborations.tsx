@@ -42,6 +42,15 @@ export function AuthorCollaborations() {
               <p className="mt-6 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-gold">Author collaboration · 2026</p>
               <h3 className="mt-2 break-words text-2xl text-navy">{author.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{COLLABORATION_CATEGORIES.find((category) => category.id === author.category)?.label}</p>
+              <div className="mt-5 border-t border-border pt-5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Book</p>
+                <a href={author.bookUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block break-words font-display text-xl text-navy underline decoration-gold/60 underline-offset-4 hover:decoration-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
+                  {author.bookTitle}
+                </a>
+                <Button asChild variant="outline" className="mt-4">
+                  <a href={author.bookUrl} target="_blank" rel="noopener noreferrer" aria-label={`View Book: ${author.bookTitle} (opens in a new tab)`}>View Book <span aria-hidden="true">↗</span></a>
+                </Button>
+              </div>
             </article>
           ))}
         </div>
