@@ -20,7 +20,13 @@ export function AuthorCollaborations() {
         <nav aria-label="Author collaboration categories" className="mt-8 flex flex-wrap gap-2">
           {[{ id: "all", label: "All Authors" }, ...COLLABORATION_CATEGORIES].map((category) => (
             <Button key={category.id} asChild variant={activeCategory === category.id ? "navy" : "outline"} className="h-auto min-h-11 whitespace-normal px-4 py-3 text-left">
-              <Link to="/" hash="author-collaborations" search={(previous) => ({ ...previous, collaboration: category.id === "all" ? undefined : category.id, allAuthors: undefined })} resetScroll={false} aria-current={activeCategory === category.id ? "true" : undefined}>
+              <Link to="/" hash="author-collaborations" search={(previous) => {
+                const next = { ...previous };
+                delete next.allAuthors;
+                if (category.id === "all") delete next.collaboration;
+                else next.collaboration = category.id;
+                return next;
+              }} resetScroll={false} aria-current={activeCategory === category.id ? "true" : undefined}>
                 {category.label}
               </Link>
             </Button>
@@ -41,7 +47,12 @@ export function AuthorCollaborations() {
         </div>
         {(total > authors.length || search.allAuthors) && (
           <Button asChild variant="navy" size="lg" className="mt-8">
-            <Link to="/" hash="author-collaborations" search={(previous) => ({ ...previous, allAuthors: search.allAuthors ? undefined : true })} resetScroll={false} aria-controls="collaboration-cards" aria-expanded={Boolean(search.allAuthors)}>
+            <Link to="/" hash="author-collaborations" search={(previous) => {
+              const next = { ...previous };
+              if (search.allAuthors) delete next.allAuthors;
+              else next.allAuthors = true;
+              return next;
+            }} resetScroll={false} aria-controls="collaboration-cards" aria-expanded={Boolean(search.allAuthors)}>
               {search.allAuthors ? "Show Fewer Authors" : "View All Authors"}
             </Link>
           </Button>
