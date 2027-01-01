@@ -8,14 +8,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Bravonic Coreteam design system — editorial publishing identity.
- * Deep navy (matches the logo background), warm cream/ivory, clean white, antique gold accents.
- * Serif display (Cormorant Garamond) + clean sans body (Manrope).
+ * Bravonic Coreteam editorial design system.
+ * Preserve the established deep navy, warm cream/ivory, white and antique gold palette.
+ * Newsreader display type and Inter body copy.
  */
 
 @theme inline {
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -220,6 +220,11 @@
   background: linear-gradient(90deg, oklch(0.225 0.04 258 / 0.92) 0%, oklch(0.225 0.04 258 / 0.72) 45%, oklch(0.225 0.04 258 / 0.25) 100%);
 }
 
+@utility announcement-track {
+  animation: announcement-scroll 42s linear infinite;
+  will-change: transform;
+}
+
 @utility page-enter {
   animation: page-enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -305,6 +310,11 @@
   }
 }
 
+@keyframes announcement-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -312,5 +322,9 @@
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .announcement-track {
+    animation: none;
+    transform: none;
   }
 }

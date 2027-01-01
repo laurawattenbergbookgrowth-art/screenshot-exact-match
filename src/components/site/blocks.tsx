@@ -25,11 +25,22 @@ export function PageHero({
         <img src={image} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" width={1600} height={900} />
       )}
       <div className="hero-scrim absolute inset-0 -z-10" />
-      <div className={cn("container-editorial page-enter", compact ? "py-16 md:py-20" : "py-20 md:py-28")}>
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-4 max-w-3xl text-4xl text-navy-foreground md:text-6xl">{title}</h1>
-        {description && <div className="mt-6 max-w-2xl text-lg leading-relaxed text-navy-foreground/85">{description}</div>}
-        {children && <div className="mt-9 flex flex-wrap gap-4">{children}</div>}
+      <div className={cn("container-editorial page-enter", compact ? "py-12 md:py-16" : "py-14 md:py-20")}>
+        <div className={cn("grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] lg:gap-16", !image && "lg:grid-cols-1")}>
+          <div className="max-w-3xl">
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+            <h1 className="mt-4 text-[clamp(2.75rem,6.3vw,5.25rem)] leading-[0.98] text-navy">{title}</h1>
+            {description && <div className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{description}</div>}
+            {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
+          </div>
+          {image && (
+            <figure className="relative mx-auto w-full max-w-2xl lg:ml-auto">
+              <span aria-hidden="true" className="absolute -bottom-3 -left-3 size-full border border-gold/60" />
+              <img src={image} alt="" aria-hidden fetchPriority="high" width={1600} height={900} sizes="(min-width: 1024px) 46vw, 100vw" className="relative aspect-[1.42/1] w-full object-cover" />
+              <span aria-hidden="true" className="absolute -right-3 -top-3 h-16 w-16 border-r border-t border-gold/80" />
+            </figure>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -51,7 +62,7 @@ export function SectionHeading({
   return (
     <div className={cn(align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl", className)}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="mt-3 text-3xl text-navy md:text-5xl">{title}</h2>
+      <h2 className="mt-3 text-[clamp(2rem,4.7vw,3.5rem)] leading-[1.02] text-navy">{title}</h2>
       <span className={cn("rule-gold mt-5", align === "center" && "mx-auto")} />
       {intro && <div className="mt-5 text-lg leading-relaxed text-muted-foreground">{intro}</div>}
     </div>
