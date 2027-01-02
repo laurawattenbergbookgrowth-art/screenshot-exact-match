@@ -20,11 +20,7 @@ export function PageHero({
   compact?: boolean;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy-deep text-navy-foreground">
-      {image && (
-        <img src={image} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover" width={1600} height={900} />
-      )}
-      <div className="hero-scrim absolute inset-0 -z-10" />
+    <section className="relative overflow-hidden bg-cream text-foreground">
       <div className={cn("container-editorial page-enter", compact ? "py-12 md:py-16" : "py-14 md:py-20")}>
         <div className={cn("grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] lg:gap-16", !image && "lg:grid-cols-1")}>
           <div className="max-w-3xl">
@@ -98,7 +94,7 @@ export function CtaBand({
       <div className="pointer-events-none absolute -right-8 -top-8 size-64 rounded-full border border-gold/15" />
       <div className="container-editorial relative">
         <p className="eyebrow">Your next step</p>
-        <h2 className="mt-3 max-w-3xl text-3xl text-navy-foreground md:text-5xl">{title}</h2>
+        <h2 className="mt-3 max-w-3xl text-[clamp(2rem,4.7vw,3.5rem)] leading-[1.02] text-navy-foreground">{title}</h2>
         <p className="mt-5 max-w-2xl text-lg text-navy-foreground/80">{description}</p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Button asChild variant="gold" size="xl">

@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronDown, LayoutDashboard, LogOut, Menu, ShieldCheck, UserRound } from "lucide-react";
+import { ArrowUpRight, ChevronDown, LayoutDashboard, LogOut, Menu, ShieldCheck, UserRound } from "lucide-react";
 import { NAV } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Logo } from "./Logo";
 import { useAuth } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -46,37 +47,90 @@ function AccountLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const publishingLinks = [
+    { label: "Literary Agents", to: "/literary-agents" },
+    { label: "Publishers", to: "/publishers" },
+    { label: "Publishing Opportunities", to: "/publishing-opportunities" },
+    { label: "Publishing Journeys", to: "/authors" },
+    { label: "Resource Centre", to: "/resources" },
+    { label: "Literary-Agent Guidance", to: "/resources/literary-agent-guidance" },
+    { label: "Traditional Publishing Guides", to: "/resources/traditional-publishing" },
+  ] as const;
+  const authorLinks = [
+    { label: "All Author Services", to: "/author-services" },
+    { label: "Free Book Assessment", to: "/free-assessment" },
+    { label: "Literary-Agent Research", to: "/agent-research" },
+    { label: "Specialist Introductions", to: "/specialist-support" },
+    { label: "Amazon KDP Support", to: "/kdp-support" },
+    { label: "Our Authors & Feedback", to: "/our-authors" },
+    { label: "Portfolio", to: "/portfolio" },
+  ] as const;
+  const discoverLinks = [
+    { label: "About Us", to: "/about" },
+    { label: "Our Team", to: "/team" },
+    { label: "Authors We've Worked With", to: "/our-authors" },
+    { label: "Samples & Portfolio", to: "/portfolio" },
+    { label: "Publishing Journeys", to: "/authors" },
+    { label: "Contact", to: "/contact" },
+  ] as const;
+  const resourceLinks = NAV.find((item) => item.label === "Resource Centre")?.children ?? [];
   return (
-    <header className="sticky top-0 z-50">
-      <div className="bg-navy text-navy-foreground">
-        <div className="container-editorial flex h-[76px] items-center justify-between gap-6">
-          <Logo className="h-[64px]" />
-          <div className="hidden items-center gap-7 lg:flex">
-            <AccountLinks />
-            <Button asChild variant="gold" size="lg">
-              <Link to="/publishing-opportunities">Explore Your Publishing Opportunities</Link>
-            </Button>
-          </div>
-          <Sheet open={open} onOpenChange={setOpen}>
+    <header className="sticky top-0 z-50 px-3 pt-2 md:px-6 md:pt-3">
+      <div className="container-editorial">
+        <div className="relative rounded-sm border border-border/80 bg-background/95 shadow-[var(--shadow-card)] backdrop-blur-xl">
+          <div className="flex min-h-[4.75rem] items-center justify-between gap-4 px-4 md:px-6">
+            <Logo className="h-14 shrink-0 md:h-[3.8rem]" />
+            <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex" aria-label="Main">
+              <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "bg-secondary text-navy" }} className="rounded-sm px-3 py-2 text-xs font-semibold text-foreground/75 transition-colors hover:bg-secondary hover:text-navy">Home</Link>
+              {[
+                { label: "Explore Publishing", links: publishingLinks },
+                { label: "Author Services", links: authorLinks },
+                { label: "Discover Bravonic", links: discoverLinks },
+                { label: "Resource Guides", links: resourceLinks },
+              ].map((group) => (
+                <DropdownMenu key={group.label}>
+                  <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm px-3 py-2 text-xs font-semibold text-foreground/75 transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
+                    {group.label}<ChevronDown aria-hidden="true" className="size-3" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-64 border-border bg-card p-2 shadow-[var(--shadow-lift)]">
+                    <p className="px-3 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold">{group.label}</p>
+                    {group.links.map((item) => (
+                      <DropdownMenuItem key={item.to} asChild className="cursor-pointer rounded-sm px-3 py-2.5 text-sm focus:bg-secondary focus:text-navy">
+                        <Link to={item.to}>{item.label}<ArrowUpRight aria-hidden="true" className="ml-auto size-3.5 text-muted-foreground" /></Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ))}
+              <Link to="/" hash="author-collaborations" className="rounded-sm px-3 py-2 text-xs font-semibold text-foreground/75 transition-colors hover:bg-secondary hover:text-navy">Collaborations</Link>
+              <Link to="/contact" className="rounded-sm px-3 py-2 text-xs font-semibold text-foreground/75 transition-colors hover:bg-secondary hover:text-navy">Contact</Link>
+            </nav>
+            <div className="hidden shrink-0 items-center gap-4 xl:flex">
+              <AccountLinks />
+              <Button asChild variant="gold" size="lg" className="min-h-11 px-4 text-xs">
+                <Link to="/free-assessment">Free assessment <ArrowUpRight aria-hidden="true" /></Link>
+              </Button>
+            </div>
+            <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <button className="inline-flex size-11 cursor-pointer items-center justify-center rounded-sm border border-navy-foreground/25 lg:hidden" aria-label="Open menu">
-                <Menu className="size-5" />
+              <button className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-navy transition-colors hover:bg-secondary xl:hidden" aria-label="Open menu">
+                <Menu aria-hidden="true" className="size-5" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[88vw] max-w-sm overflow-y-auto border-l-0 bg-navy p-0 text-navy-foreground">
-              <SheetHeader className="border-b border-navy-foreground/10 p-5">
-                <SheetTitle className="font-display text-2xl text-navy-foreground">Menu</SheetTitle>
+            <SheetContent side="right" className="w-[90vw] max-w-md overflow-y-auto border-l border-border bg-background p-0 text-foreground">
+              <SheetHeader className="border-b border-border bg-navy px-6 py-5 text-left">
+                <SheetTitle className="font-display text-2xl text-navy-foreground">Bravonic Coreteam</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col p-5" aria-label="Mobile">
                 {NAV.map((item) => (
-                  <div key={item.label} className="border-b border-navy-foreground/10 py-3">
-                    <Link to={item.to} onClick={() => setOpen(false)} className="font-display text-xl hover:text-gold">
+                  <div key={item.label} className="border-b border-border py-3">
+                    <Link to={item.to} onClick={() => setOpen(false)} className="font-display text-xl text-navy hover:text-gold">
                       {item.label}
                     </Link>
                     {item.children && (
-                      <div className="mt-2 flex flex-col gap-1.5 pl-3">
+                      <div className="mt-2 grid grid-cols-2 gap-1.5 pl-3">
                         {item.children.map((c) => (
-                          <Link key={c.to + c.label} to={c.to} onClick={() => setOpen(false)} className="text-sm text-navy-muted hover:text-gold">
+                          <Link key={c.to + c.label} to={c.to} onClick={() => setOpen(false)} className="rounded-sm px-2 py-1.5 text-xs text-muted-foreground hover:bg-secondary hover:text-navy">
                             {c.label}
                           </Link>
                         ))}
@@ -84,50 +138,19 @@ export function SiteHeader() {
                     )}
                   </div>
                 ))}
-                <Link to="/" hash="author-collaborations" onClick={() => setOpen(false)} className="border-b border-navy-foreground/10 py-3 font-display text-xl hover:text-gold">Author Collaborations</Link>
-                <div className="mt-6 flex flex-col gap-5">
+                <Link to="/" hash="author-collaborations" onClick={() => setOpen(false)} className="border-b border-border py-3 font-display text-xl text-navy hover:text-gold">Author Collaborations</Link>
+                <div className="mt-6 flex flex-col gap-5 text-navy">
                   <AccountLinks onNavigate={() => setOpen(false)} />
                   <Button asChild variant="gold" size="lg" className="whitespace-normal">
-                    <Link to="/publishing-opportunities" onClick={() => setOpen(false)}>Explore Your Publishing Opportunities</Link>
+                    <Link to="/free-assessment" onClick={() => setOpen(false)}>Request a Free Book Assessment</Link>
                   </Button>
                 </div>
               </nav>
             </SheetContent>
-          </Sheet>
+            </Sheet>
+          </div>
         </div>
       </div>
-      <nav className="hidden border-b border-border bg-background/95 backdrop-blur lg:block" aria-label="Main">
-        <ul className="container-editorial flex flex-wrap items-center justify-between gap-x-3">
-          {NAV.map((item) => (
-            <li key={item.label} className="group relative">
-              <Link
-                to={item.to}
-                activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-navy after:scale-x-100" }}
-                className="relative flex items-center gap-1 py-4 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-foreground/75 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:text-navy hover:after:scale-x-100 xl:text-[0.76rem]"
-              >
-                {item.label}
-                {item.children && <ChevronDown className="size-3 opacity-60 transition-transform group-hover:rotate-180" />}
-              </Link>
-              {item.children && (
-                <div className="invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 translate-y-1 pt-px opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <div className="border border-border border-t-2 border-t-gold bg-card p-2 shadow-[var(--shadow-lift)]">
-                    {item.children.map((c) => (
-                      <Link key={c.to + c.label} to={c.to} className="block rounded-sm px-3 py-2.5 transition-colors hover:bg-secondary">
-                        <span className="block text-sm font-semibold text-navy">{c.label}</span>
-                        {c.description && <span className="mt-0.5 block text-xs text-muted-foreground">{c.description}</span>}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </li>
-          ))}
-          <li>
-            <Link to="/" hash="author-collaborations" className="block py-4 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-foreground/75 hover:text-navy">Author Collaborations</Link>
-          </li>
-        </ul>
-      </nav>
     </header>
   );
 }

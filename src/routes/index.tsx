@@ -67,30 +67,32 @@ function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-navy-deep text-navy-foreground">
-        <img src={heroImg} alt="A writer reviewing a printed manuscript in a book-lined study" width={1792} height={1024} className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <div className="hero-scrim absolute inset-0 -z-10" />
-        <div className="container-editorial grid min-h-[78vh] items-center py-24">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Helping Authors Navigate Publishing Opportunities</p>
-            <h1 className="mt-5 text-5xl leading-[1.02] text-navy-foreground md:text-7xl">{headline}</h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-navy-foreground/85">{description}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
+      <section className="relative overflow-hidden bg-cream">
+        <div className="container-editorial grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)] lg:gap-16 lg:py-20">
+          <div className="relative z-10 max-w-3xl">
+            <p className="eyebrow">Independent author support · Publishing guidance</p>
+            <h1 className="mt-5 text-[clamp(3.2rem,7.2vw,6.1rem)] leading-[0.94] text-navy">{headline}</h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{description}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild variant="gold" size="xl">
                 <Link to="/publishing-opportunities">Explore Your Publishing Opportunities</Link>
               </Button>
-              <Button asChild variant="light" size="xl">
+              <Button asChild variant="outline" size="xl" className="border-navy/25 bg-transparent text-navy hover:bg-card">
                 <Link to="/free-assessment">Request a Free Book Assessment</Link>
               </Button>
             </div>
+            <p className="mt-7 max-w-xl border-l-2 border-gold pl-4 text-sm leading-relaxed text-muted-foreground">Clear guidance for your next step. We are an author-support service, not a literary agency or publisher.</p>
           </div>
+          <figure className="relative mx-auto w-full max-w-2xl lg:ml-auto">
+            <div aria-hidden="true" className="absolute -bottom-4 -left-4 size-full border border-gold/60" />
+            <img src={heroImg} alt="A writer reviewing a printed manuscript in a book-lined study" fetchPriority="high" width={1792} height={1024} sizes="(min-width: 1024px) 46vw, 100vw" className="relative aspect-[1.32/1] w-full object-cover" />
+            <figcaption className="absolute -bottom-3 right-3 max-w-[14rem] border border-border bg-background px-4 py-3 text-xs leading-relaxed text-muted-foreground shadow-[var(--shadow-card)] md:right-6 md:max-w-[16rem]">Every book follows its own path. Begin with a clear view of yours.</figcaption>
+          </figure>
         </div>
-        <div className="border-t border-navy-foreground/10 bg-navy-deep/70 backdrop-blur">
-          <ol className="container-editorial grid grid-cols-2 gap-y-4 py-5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-navy-foreground/75 md:grid-cols-5">
+        <div className="border-y border-border bg-background/70">
+          <ol className="container-editorial grid grid-cols-2 gap-x-4 gap-y-3 py-5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground md:grid-cols-5">
             {["Understand publishing", "Assess your readiness", "Improve your materials", "Explore suitable agents", "Take your next step"].map((s, i) => (
-              <li key={s} className="flex items-center gap-2">
-                <span className="text-gold">{String(i + 1).padStart(2, "0")}</span> {s}
-              </li>
+              <li key={s} className="flex items-start gap-2"><span className="text-gold">{String(i + 1).padStart(2, "0")}</span><span>{s}</span></li>
             ))}
           </ol>
         </div>
@@ -346,6 +348,91 @@ function HomePage() {
               </div>
             </Link>
           ))}
+        </div>
+      </Section>
+
+      <Section tone="navy">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <SectionHeading eyebrow="Publishing pathways" title="Different Routes. Different Trade-offs." className="[&_h2]:text-navy-foreground [&_.rule-gold]:bg-gold" intro={<p className="text-navy-foreground/75">There is no single right route for every book. Understand the choices, then decide what suits your goals.</p>} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              ["Independent self-publishing", "The author manages production, distribution and marketing, with costs and creative decisions under their control."],
+              ["Traditional publishing", "A publisher invests in the book and pays the author, often after an agent submits the work. Selection is highly competitive."],
+              ["Direct publisher submissions", "Some presses accept unagented work. Each publisher sets its own genres, submission windows and requirements."],
+              ["Preparation and research", "Bravonic supports authors with readiness assessments and separately quoted agent research. Services do not guarantee representation or publication."],
+            ].map(([title, body]) => (
+              <article key={title} className="border border-navy-foreground/15 bg-navy-foreground/[0.04] p-5 md:p-6">
+                <h3 className="font-display text-2xl text-navy-foreground">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-navy-foreground/70">{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading eyebrow="Professional principles" title="Clear Boundaries. Thoughtful Support." intro="Authors deserve useful guidance, clear choices and control over their own work." />
+          <div className="grid gap-x-8 sm:grid-cols-2">
+            {[
+              ["Integrity", "Clear about what we do, what we do not do, and what no service can promise."],
+              ["Author independence", "You decide what happens with your book and which steps to take."],
+              ["Confidential handling", "Assessment materials are submitted through an account and handled under our file-handling policy."],
+              ["Respect for rights", "You keep the rights to your writing. Uploading materials does not transfer ownership."],
+              ["Transparent services", "The assessment is free. Paid agent research is quoted separately. Independent specialists set their own fees."],
+              ["Careful research", "Publishing details and requirements are checked against available source information."],
+            ].map(([title, body]) => (
+              <article key={title} className="border-b border-border py-5">
+                <h3 className="font-display text-2xl text-navy">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <Button asChild variant="link" className="mt-6 px-0"><Link to="/legal/$slug" params={{ slug: "confidentiality-and-file-handling" }}>Read the Confidentiality and File Handling Policy <ArrowRight /></Link></Button>
+      </Section>
+
+      <Section tone="cream">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading eyebrow="Different authors, different journeys" title="Support for the Stage You're At" intro="Explore existing services and resources that fit the work in front of you." />
+          <div className="grid gap-0 sm:grid-cols-2">
+            {[
+              ["Aspiring and unpublished authors", "Understand manuscript readiness, genre, query letters, synopses and proposal expectations.", "/free-assessment", "Request a free assessment"],
+              ["Independent and self-published authors", "Consider professional positioning, wider publishing opportunities and tailored agent research.", "/publishing-opportunities", "Explore pathways"],
+              ["Established and professional authors", "Plan the next manuscript, present your backlist and explore research for future projects.", "/author-services", "View author services"],
+              ["Authors preparing a launch", "Explore Amazon KDP formatting, listing and marketing support where it fits your plans.", "/kdp-support", "Explore KDP support"],
+            ].map(([title, body, to, cta], index) => (
+              <article key={title} className={`border-border p-6 md:p-8 ${index % 2 === 0 ? "sm:border-r" : ""} ${index < 2 ? "border-b" : ""}`}>
+                <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 font-display text-2xl text-navy md:text-3xl">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p>
+                <Button asChild variant="link" className="mt-4 h-auto px-0 text-navy"><Link to={to}>{cta} <ArrowRight /></Link></Button>
+              </article>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section>
+        <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading eyebrow="Frequently asked questions" title="A Few Things Authors Ask" />
+          <div className="divide-y divide-border border-y border-border">
+            {[
+              ["Is Bravonic Coreteam a literary agency?", "No. Bravonic Coreteam is an author-support service. We do not represent authors or sell access to literary agents or publishers."],
+              ["What does the free book assessment include?", "It compares the materials you provide with specific submission requirements you share, and identifies what appears ready, incomplete or in need of attention. It is not approval by an agent or publisher."],
+              ["Do I need a completed manuscript?", "Fiction submissions commonly require a finished, revised manuscript. Requirements vary by genre and publisher. Non-fiction proposals may follow different requirements."],
+              ["Can self-published authors explore traditional publishing?", "Possibly. Suitability depends on the book, its rights and the requirements of each agent or publisher. No outcome is guaranteed."],
+              ["Are professional services optional?", "Yes. The assessment is free. Authors choose whether to request separately quoted research or independent specialist services."],
+              ["Who retains the rights to my manuscript?", "You retain your rights. Uploading material for a requested service does not transfer ownership. Read our file-handling policy for details."],
+              ["Can you guarantee literary representation or publication?", "No. Decisions are made independently by agents and publishers, and no service can guarantee representation, a contract, sales or publication."],
+              ["How do I share a manuscript securely?", "Create an author account and use the assessment or client portal workflow. Do not send a complete manuscript through the general enquiry form."],
+            ].map(([question, answer]) => (
+              <details key={question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-display text-xl text-navy marker:content-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:text-2xl">{question}<span aria-hidden="true" className="font-sans text-gold transition-transform group-open:rotate-45">+</span></summary>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted-foreground">{answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </Section>
 
